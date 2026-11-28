@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#002855"><title>BCACT Coordination | Match day</title>
+<style>
+:root{--navy:#002855;--blue:#003a70;--gold:#ffc72c;--ink:#172536;--muted:#586779;--line:#d9e1e9;--paper:#f4f7fa;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--navy);color:white;padding:20px max(20px,calc((100% - 1100px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.02em}.brand small{display:block;font-size:12px;font-weight:500;opacity:.8}
+main{max-width:1100px;margin:28px auto;padding:0 20px}.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 8px}h2{font-size:21px;margin:0 0 14px}p{margin:0 0 12px}.muted{color:var(--muted)}
+.pill{display:inline-block;border-radius:99px;padding:5px 11px;background:#e9f0f7;color:var(--blue);font-size:13px;font-weight:700}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px;box-shadow:0 2px 8px #0c29400a}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}.stat{background:#f7f9fb;border-radius:10px;padding:12px}.stat b{display:block;font-size:18px}
+label{font-weight:700;font-size:14px;display:block;margin-bottom:6px}select,input{font:inherit;border:1px solid #9aaabd;border-radius:8px;padding:10px;background:white;color:var(--ink);min-height:44px}
+.toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.toolbar>div{min-width:190px}
+.notice{border-left:4px solid var(--gold);background:#fff9e6;padding:12px 14px;border-radius:5px;margin-top:14px}
+.schedule{list-style:none;padding:0;margin:0}.schedule li{display:grid;grid-template-columns:100px 1fr;gap:14px;padding:15px 0;border-top:1px solid var(--line)}.schedule li:first-child{border-top:0}
+.time{font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums}.task h3{font-size:17px;margin:0 0 3px}.task p{margin:0;color:var(--muted)}
+.tag{font-size:12px;font-weight:700;color:#34475b;background:#edf1f5;border-radius:5px;padding:3px 7px;display:inline-block;margin-top:7px}
+footer{max-width:1100px;margin:24px auto;padding:0 20px 30px;color:var(--muted);font-size:13px}
+button{font:inherit;border:0;border-radius:8px;background:var(--blue);color:white;padding:11px 16px;min-height:44px;font-weight:700;cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.schedule li{grid-template-columns:78px 1fr;gap:10px}.card{padding:16px}main{margin:20px auto}}
+@media print{header{background:white;color:#111;border-bottom:2px solid #111;padding:12px 0}.toolbar,footer{display:none}body{background:white}.card{box-shadow:none;break-inside:avoid}}
+</style></head>
+<body>
+<header><div class="brand">BLIND CRICKET ACT<small>Team coordination</small></div><span class="pill">Prototype · Sample information</span></header>
+<main>
+<div class="top"><div><p class="muted">NCIC · MATCH DAY</p><h1>Game day run sheet</h1><p class="muted">One match plan, with the right information for each role.</p></div><button onclick="window.print()">Print itinerary</button></div>
+<section class="card" aria-labelledby="match-heading"><h2 id="match-heading">Fixture details</h2>
+<div class="grid"><div class="stat"><span class="muted">Tournament</span><b>NCIC 2027</b></div><div class="stat"><span class="muted">Date</span><b>Saturday · Sample</b></div><div class="stat"><span class="muted">Opposition</span><b>To be confirmed</b></div></div>
+<div class="grid"><div class="stat"><span class="muted">Venue</span><b>Ballarat · TBC</b></div><div class="stat"><span class="muted">First ball</span><b>9:00 am</b></div><div class="stat"><span class="muted">Team arrival</span><b>7:45 am</b></div></div>
+</section>
+<section class="card"><div class="toolbar"><div><label for="role">Preview role view</label><select id="role"><option value="player">Player</option><option value="manager">Manager</option><option value="coach">Coach</option><option value="support">Support staff</option></select></div><div><label for="day">Fixture</label><select id="day"><option>Match 1 · Saturday</option><option>Match 2 · Saturday</option><option>Match 3 · Sunday</option></select></div></div>
+<div class="notice" id="role-note" aria-live="polite">Your match-day itinerary: where to be, when to be there and what is expected. No check-offs or phone tasks.</div>
+</section>
+<section class="card"><h2 id="schedule-title">Your match-day itinerary</h2><ul class="schedule" id="schedule"></ul></section>
+</main><footer>Prototype only. This page contains sample fixture information and does not collect, save or transmit player information. Role selection is a preview, not a secure sign-in system.</footer>
+<script>
+const entries=[
+{time:"7:30 am",title:"Manager and support staff arrive",detail:"Check venue access, change rooms, team tent location and match arrangements.",roles:["manager","support"]},
+{time:"7:45 am",title:"Players arrive · change rooms",detail:"Head into the change rooms, get changed and prepare for the day.",roles:["player"]},
+{time:"8:00 am",title:"Move to the team tent",detail:"Players and support staff move to the tent. Bring personal gear and required team equipment.",roles:["player","support"]},
+{time:"8:05 am",title:"Equipment set-up and check",detail:"Bring equipment to the tent and check bats, balls, stumps, markers, water and other match-day gear.",roles:["manager","support"]},
+{time:"8:10 am",title:"Match paperwork",detail:"Prepare team sheet, player details, officials' paperwork and tournament requirements.",roles:["manager"]},
+{time:"8:15 am",title:"Prepare warm-up drills",detail:"Set up the warm-up area and plan the session for the players.",roles:["coach"]},
+{time:"8:25 am",title:"Team warm-up",detail:"Be ready for the coach's warm-up programme and follow instructions.",roles:["player","coach"]},
+{time:"8:45 am",title:"Team briefing",detail:"Confirm roles, match expectations, conditions and game plan.",roles:["player","coach","manager"]},
+{time:"8:50 am",title:"Coin toss and final preparations",detail:"Captain attends the toss with the opposition captain and officials. Team gets ready for the start.",roles:["player","coach","manager"]},
+{time:"8:55 am",title:"Final equipment and team check",detail:"Confirm players and equipment are in position and match arrangements are ready.",roles:["manager","coach","support"]},
+{time:"9:00 am",title:"First ball",detail:"Match commences. Focus on the game.",roles:["player","coach","manager","support"]}
+];
+const roleNames={player:"Player",manager:"Manager",coach:"Coach",support:"Support staff"};
+function render(){const role=document.querySelector("#role").value;const list=document.querySelector("#schedule");list.replaceChildren();const visible=role==="manager"||role==="coach"?entries:entries.filter(e=>e.roles.includes(role));
+document.querySelector("#schedule-title").textContent=role==="player"?"Your match-day itinerary":role==="manager"?"Full operational run sheet":role==="coach"?"Coaching run sheet":"Support staff schedule";
+document.querySelector("#role-note").textContent=role==="player"?"Your match-day itinerary: where to be, when to be there and what is expected. No check-offs or phone tasks.":role==="manager"?"Full operational view, including paperwork, equipment, timings and responsibilities.":role==="coach"?"Full coaching view, including warm-up preparation, briefing and match responsibilities.":"The schedule relevant to equipment, venue and player support.";
+visible.forEach(e=>{const li=document.createElement("li");const time=document.createElement("div");time.className="time";time.textContent=e.time;const task=document.createElement("div");task.className="task";const h=document.createElement("h3");h.textContent=e.title;const p=document.createElement("p");p.textContent=e.detail;task.append(h,p);li.append(time,task);list.append(li);});}
+document.querySelector("#role").addEventListener("change",render);render();
+</script></body></html>
