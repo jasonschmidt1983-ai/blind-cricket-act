@@ -7,6 +7,7 @@ import CoordinationPrototype from "./pages/CoordinationPrototype";
 
 export default function App({ path = "/" }: { path?: string }) {
   const current = path.replace(/\/+$/, "") || "/";
+  if (current === "/coordination-preview") return <CoordinationPrototype />;
   const known = current === "/" || current in pages;
   return (
     <SiteLayout path={current}>
