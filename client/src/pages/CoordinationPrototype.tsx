@@ -5,7 +5,7 @@ import {
   Users, X, Megaphone, ClipboardCheck, Shirt, Footprints, Flag, Dumbbell,
   BriefcaseBusiness, RotateCcw, Eye, Pencil, Save, Info
 } from "lucide-react";
-import "./coordination-prototype.css";
+import "../coordination-prototype.css";
 
 type Role = "Manager" | "Coach" | "Player" | "Support staff";
 type Section = "Overview" | "Training & events" | "NCIC" | "Teams & squads" | "Travel & logistics" | "Announcements";
