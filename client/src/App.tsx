@@ -3,6 +3,7 @@ import Home from "./pages/Home";
 import InfoPage from "./pages/InfoPage";
 import { SiteLayout } from "./components/SiteLayout";
 import { pages } from "../../shared/siteData";
+import CoordinationPrototype from "./pages/CoordinationPrototype";
 
 export default function App({ path = "/" }: { path?: string }) {
   const current = path.replace(/\/+$/, "") || "/";
