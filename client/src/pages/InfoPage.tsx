@@ -9,6 +9,7 @@ import {
   type PageData,
 } from "../../../shared/siteData";
 import { BoardProfiles, StateTeamAnnouncement } from "../components/ClubPeople";
+import { ContactForm } from "../components/ContactForm";
 
 const integrityUrl =
   "https://blindsportsaustralia.com.au/national-integrity-framework/";
@@ -297,6 +298,8 @@ function PublicResources({ path }: { path: string }) {
   }
   if (path === "/contact") {
     return (
+      <>
+      <ContactForm />
       <section className="resource-links prose">
         <h2>Looking for something specific?</h2>
         <ul className="section-list">
@@ -318,6 +321,7 @@ function PublicResources({ path }: { path: string }) {
           </li>
         </ul>
       </section>
+      </>
     );
   }
   return null;

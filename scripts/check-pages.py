@@ -33,7 +33,11 @@ for route in routes:
     parser.feed(html)
     assert parser.h1 == 1, (name, 'h1', parser.h1)
     assert parser.main == 1, (name, 'main', parser.main)
-    assert parser.forms == 0, (name, 'unexpected data form')
+    # The only permitted form is the Web3Forms contact form on /contact.
+    if name == '/contact' and 'api.web3forms.com/submit' in html:
+        assert parser.forms == 1, (name, 'contact page should have exactly one form')
+    else:
+        assert parser.forms == 0, (name, 'unexpected data form')
     assert 'mobile-nav-disclosure' in html and 'id="mobile-navigation"' in html and '<summary' in html, (name, 'missing no-JavaScript mobile navigation')
     assert 'class="site-page"' in html and 'class="accessibility-fab"' in html, (name, 'missing accessibility integration')
     assert 'aria-label="Open accessibility tools"' in html and 'aria-haspopup="dialog"' in html, (name, 'missing labelled toolbar opener')

@@ -1014,3 +1014,42 @@ html[data-text-size]:not([data-text-size="100"])
     animation: none !important;
   }
 }
+
+/* Contact form in the high contrast, negative and light colour modes. */
+html:is(
+    [data-color-mode="high"],
+    [data-color-mode="negative"],
+    [data-color-mode="light"]
+  )
+  :is(.contact-form-section, .contact-status) {
+  color: var(--a11y-text);
+  background: var(--a11y-soft);
+  border-color: var(--a11y-border);
+}
+html:is(
+    [data-color-mode="high"],
+    [data-color-mode="negative"],
+    [data-color-mode="light"]
+  )
+  .contact-field
+  :is(input, select, textarea) {
+  color: var(--a11y-text);
+  background: var(--a11y-surface);
+  border-color: var(--a11y-border);
+}
+html:is(
+    [data-color-mode="high"],
+    [data-color-mode="negative"],
+    [data-color-mode="light"]
+  )
+  :is(.contact-field label, .contact-hint, .contact-privacy, .contact-error) {
+  color: var(--a11y-text);
+}
+html:is(
+    [data-color-mode="high"],
+    [data-color-mode="negative"],
+    [data-color-mode="light"]
+  )
+  .contact-error {
+  text-decoration: underline;
+}

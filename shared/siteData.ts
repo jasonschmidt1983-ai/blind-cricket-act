@@ -15,6 +15,16 @@ export const clubContact = {
   emailUrl: "mailto:BlindCricketACT@gmail.com",
 };
 
+/**
+ * Contact form delivery through Web3Forms (https://web3forms.com).
+ * The access key only allows sending messages to the club inbox, so it is
+ * safe to publish. Leave it empty to hide the form.
+ */
+export const contactForm = {
+  endpoint: "https://api.web3forms.com/submit",
+  accessKey: "a4cc9870-fe75-46fa-9b21-9a0e4c93328e",
+};
+
 export const boardMembers = [
   {
     name: "Jason Schmidt",
@@ -633,12 +643,12 @@ export const pages: Record<string, PageData> = {
   "/contact": page(
     "Let’s talk cricket.",
     "Contact",
-    "Email BlindCricketACT@gmail.com or use our official Facebook page. Ask about playing, volunteering, programs, the State Team or sponsorship.",
+    "Send us a message using the form below, email BlindCricketACT@gmail.com or use our official Facebook page. Ask about playing, volunteering, programs, the State Team or sponsorship.",
     "community",
     [
       {
         title: "Contact Blind Cricket ACT",
-        body: "For general enquiries, email BlindCricketACT@gmail.com. You can also use our official Facebook page for current updates and to ask about the relevant person to speak with. No response time is promised.",
+        body: "For general enquiries, send us a message using the form on this page or email BlindCricketACT@gmail.com. You can also use our official Facebook page for current updates and to ask about the relevant person to speak with. No response time is promised.",
       },
       {
         title: "Keep your message general",
@@ -646,7 +656,7 @@ export const pages: Record<string, PageData> = {
       },
       {
         title: "If Facebook is not accessible to you",
-        body: "You do not need a Facebook account to contact us. Use the email link below to ask a general question, including whether information can be provided in a format that works for you.",
+        body: "You do not need a Facebook account to contact us. Use the form on this page or the email link to ask a general question, including whether information can be provided in a format that works for you.",
       },
     ]
   ),
