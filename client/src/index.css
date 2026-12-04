@@ -628,25 +628,41 @@ main:focus {
 .image-note strong {
   font-size: 1.125rem;
 }
-a.image-note {
-  text-decoration: none;
+button.image-note {
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-a.image-note:hover {
+button.image-note:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 28px #00285526;
 }
-a.image-note:hover strong {
+button.image-note:hover strong {
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
-a.image-note:focus-visible {
+button.image-note:focus-visible {
   outline: 3px solid var(--navy);
   outline-offset: 4px;
 }
-.image-note-arrow {
-  flex: none;
+/* Sound waves pulse gently while the ball recording plays. */
+button.image-note.is-playing {
+  box-shadow: 0 0 0 4px var(--navy);
 }
+button.image-note.is-playing svg {
+  animation: ball-sound-pulse 0.5s ease-in-out infinite alternate;
+}
+@keyframes ball-sound-pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  button.image-note.is-playing svg { animation: none; }
+  button.image-note:hover { transform: none; }
+}
+
 .explain-copy h2 {
   margin-bottom: 25px;
 }

@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   CalendarDays,
   HeartHandshake,
   MapPin,
+  Pause,
   Radio,
   Users,
 } from "lucide-react";
@@ -40,6 +41,87 @@ const involvement = [
     alt: "Three Blind Cricket ACT members standing together in blue-and-yellow club polo shirts",
   },
 ];
+
+/**
+ * "Listen to the ball. Feel the game." badge: plays a short recording of a
+ * blind cricket ball being bowled at a Blind Cricket ACT net session.
+ * Sound only plays when someone presses the button (never autoplay).
+ */
+function BallSoundBadge() {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    const stop = () => setPlaying(false);
+    audio.addEventListener("ended", stop);
+    audio.addEventListener("pause", stop);
+    return () => {
+      audio.removeEventListener("ended", stop);
+      audio.removeEventListener("pause", stop);
+    };
+  }, []);
+
+  const toggle = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (playing) {
+      audio.pause();
+      audio.currentTime = 0;
+      return;
+    }
+    try {
+      audio.currentTime = 0;
+      await audio.play();
+      setFailed(false);
+      setPlaying(true);
+    } catch {
+      setFailed(true);
+    }
+  };
+
+  return (
+    <>
+      <button
+        type="button"
+        className={`image-note${playing ? " is-playing" : ""}`}
+        aria-pressed={playing}
+        onClick={toggle}
+      >
+        {playing ? (
+          <Pause size={25} aria-hidden="true" />
+        ) : (
+          <Radio size={25} aria-hidden="true" />
+        )}
+        <span>
+          Listen to the ball.
+          {" "}<br />
+          <strong>Feel the game.</strong>
+          <span className="sr-only">
+            {" "}
+            {playing
+              ? "Stop the sound of the blind cricket ball"
+              : "Play the sound of a blind cricket ball being bowled"}
+          </span>
+        </span>
+      </button>
+      <audio
+        ref={audioRef}
+        src="/audio/blind-cricket-ball.mp3"
+        preload="none"
+      />
+      <p className="sr-only" role="status" aria-live="polite">
+        {failed
+          ? "Sorry, the sound could not be played on this device."
+          : playing
+            ? "Playing the sound of a blind cricket ball."
+            : ""}
+      </p>
+    </>
+  );
+}
 
 export default function Home() {
   return (
@@ -159,22 +241,7 @@ export default function Home() {
               alt="Blind Cricket ACT players and community participants together at an outdoor cricket gathering"
               loading="lazy"
             />
-            <a className="image-note" href="/news/game-shaped-by-sound/">
-              <Radio size={25} aria-hidden="true" />
-              <span>
-                Listen to the ball.
-                {" "}<br />
-                <strong>Feel the game.</strong>
-                <span className="sr-only">
-                  {" "}Read how sound shapes blind cricket
-                </span>
-              </span>
-              <ArrowRight
-                className="image-note-arrow"
-                size={20}
-                aria-hidden="true"
-              />
-            </a>
+            <BallSoundBadge />
           </div>
           <div className="explain-copy">
             <p className="eyebrow">SAME GAME. A DIFFERENT WAY TO PLAY.</p>
