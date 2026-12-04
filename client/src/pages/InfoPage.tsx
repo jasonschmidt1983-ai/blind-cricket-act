@@ -127,9 +127,6 @@ function EnquiryAside({ path }: { path: string }) {
       <a className="button button-primary" href={clubContact.emailUrl}>
         Email Blind Cricket ACT <ArrowRight size={18} aria-hidden="true" />
       </a>
-      <a className="text-link club-phone-link" href={clubContact.phoneUrl}>
-        Call {clubContact.phone}
-      </a>
       <a className="text-link" href={facebookUrl}>
         Enquire on Facebook <ArrowRight size={18} aria-hidden="true" />
       </a>

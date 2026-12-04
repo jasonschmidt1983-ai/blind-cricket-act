@@ -513,6 +513,25 @@ html:is(
   box-shadow: 0 0 0 4px var(--a11y-surface);
 }
 
+/* On phones, keep the launcher to a compact icon so it covers less of the page.
+   The button keeps its "Open accessibility tools" accessible name. */
+@media (max-width: 760px) {
+  .accessibility-fab {
+    width: 56px;
+    height: 56px;
+    min-height: 56px;
+    padding: 0;
+  }
+  .accessibility-fab span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
 /* Do not obscure the native menu's lower links with a floating button. */
 html:has(.mobile-nav-disclosure[open]) .accessibility-fab {
   visibility: hidden;

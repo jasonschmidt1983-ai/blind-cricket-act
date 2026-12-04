@@ -49,7 +49,7 @@ export default function NotFound() {
 
           <p className="text-slate-600 mb-8 leading-relaxed">
             Sorry, the page you are looking for doesn't exist.
-            <br />
+            {" "}<br />
             It may have been moved or deleted.
           </p>
 

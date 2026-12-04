@@ -13,8 +13,6 @@ export const facebookUrl =
 export const clubContact = {
   email: "BlindCricketACT@gmail.com",
   emailUrl: "mailto:BlindCricketACT@gmail.com",
-  phone: "0412 140 263",
-  phoneUrl: "tel:+61412140263",
 };
 
 export const boardMembers = [
@@ -548,7 +546,7 @@ export const pages: Record<string, PageData> = {
     [
       {
         title: "Check the official arrangements",
-        body: "Our NCIC sponsorship appeal seeks $2,000 to help get the full team to the tournament and reduce the financial burden on players. We do not expect one supporter to cover the whole amount: any contribution helps. Email BlindCricketACT@gmail.com or call 0412 140 263 to confirm how to contribute through an authorised channel. This website does not take payments or publish bank details.",
+        body: "Our NCIC sponsorship appeal seeks $2,000 to help get the full team to the tournament and reduce the financial burden on players. We do not expect one supporter to cover the whole amount: any contribution helps. Email BlindCricketACT@gmail.com to confirm how to contribute through an authorised channel. This website does not take payments or publish bank details.",
       },
       {
         title: "Understand your contribution",
@@ -583,7 +581,7 @@ export const pages: Record<string, PageData> = {
       },
       {
         title: "Build a partnership with purpose",
-        body: "Contact Blind Cricket ACT at BlindCricketACT@gmail.com or on 0412 140 263 to discuss your support, community involvement and appropriate recognition. Sponsorship arrangements and benefits are agreed directly with the club. No application or payment information is collected on this website, and tax deductibility must be confirmed rather than assumed.",
+        body: "Contact Blind Cricket ACT at BlindCricketACT@gmail.com to discuss your support, community involvement and appropriate recognition. Sponsorship arrangements and benefits are agreed directly with the club. No application or payment information is collected on this website, and tax deductibility must be confirmed rather than assumed.",
       },
     ]
   ),
@@ -635,12 +633,12 @@ export const pages: Record<string, PageData> = {
   "/contact": page(
     "Let’s talk cricket.",
     "Contact",
-    "Email BlindCricketACT@gmail.com, call 0412 140 263 or use our official Facebook page. Ask about playing, volunteering, programs, the State Team or sponsorship.",
+    "Email BlindCricketACT@gmail.com or use our official Facebook page. Ask about playing, volunteering, programs, the State Team or sponsorship.",
     "community",
     [
       {
         title: "Contact Blind Cricket ACT",
-        body: "For general enquiries, email BlindCricketACT@gmail.com or call 0412 140 263. You can also use our official Facebook page for current updates and to ask about the relevant person to speak with. No response time is promised.",
+        body: "For general enquiries, email BlindCricketACT@gmail.com. You can also use our official Facebook page for current updates and to ask about the relevant person to speak with. No response time is promised.",
       },
       {
         title: "Keep your message general",
@@ -648,7 +646,7 @@ export const pages: Record<string, PageData> = {
       },
       {
         title: "If Facebook is not accessible to you",
-        body: "You do not need a Facebook account to contact us. Use the email or telephone links below to ask a general question, including whether information can be provided in a format that works for you.",
+        body: "You do not need a Facebook account to contact us. Use the email link below to ask a general question, including whether information can be provided in a format that works for you.",
       },
     ]
   ),

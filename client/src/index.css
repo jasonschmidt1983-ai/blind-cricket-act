@@ -983,7 +983,8 @@ main:focus {
 .site-footer {
   background: var(--navy);
   color: white;
-  padding: 58px 0 25px;
+  /* Extra bottom room so the floating Accessibility button never covers the last footer links. */
+  padding: 58px 0 calc(88px + env(safe-area-inset-bottom, 0px));
 }
 .footer-top {
   display: flex;
@@ -2259,6 +2260,8 @@ main:focus {
   margin-top: 18px;
 }
 .aside-card > .text-link {
+  display: flex;
+  width: fit-content;
   font-size: 0.75rem;
   margin-top: 10px;
 }

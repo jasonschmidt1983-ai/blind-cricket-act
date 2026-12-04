@@ -153,7 +153,7 @@ export function SiteLayout({
                 <p className="eyebrow">A PLACE FOR EVERY PLAYER</p>
                 <h2>
                   Part of a team.
-                  <br />
+                  {" "}<br />
                   Part of something more.
                 </h2>
               </div>

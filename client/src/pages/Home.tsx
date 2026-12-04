@@ -61,9 +61,9 @@ export default function Home() {
             </p>
             <h1 id="hero-heading">
               Blind cricket is
-              <br />
+              {" "}<br />
               more than
-              <br />
+              {" "}<br />
               <em>meets the eye.</em>
             </h1>
             <p className="hero-subtitle">
@@ -114,13 +114,13 @@ export default function Home() {
               <p className="eyebrow">YOUR PLACE IN THE TEAM</p>
               <h2 id="involved-heading">
                 There’s more than one way
-                <br />
+                {" "}<br />
                 to get involved.
               </h2>
             </div>
             <p>
               On the pitch or behind the scenes,
-              <br />
+              {" "}<br />
               there’s a place for you here.
             </p>
           </div>
@@ -163,7 +163,7 @@ export default function Home() {
               <Radio size={25} aria-hidden="true" />
               <span>
                 Listen to the ball.
-                <br />
+                {" "}<br />
                 <strong>Feel the game.</strong>
               </span>
             </div>
@@ -172,7 +172,7 @@ export default function Home() {
             <p className="eyebrow">SAME GAME. A DIFFERENT WAY TO PLAY.</p>
             <h2 id="explain-heading">
               Built on sound.
-              <br />
+              {" "}<br />
               Powered by teamwork.
             </h2>
             <p>
@@ -313,7 +313,7 @@ export default function Home() {
           <p className="eyebrow">COMMUNITY & INCLUSION</p>
           <h2 id="community-heading">
             Different backgrounds.
-            <br />
+            {" "}<br />
             <em>One shared game.</em>
           </h2>
           <p>
@@ -341,7 +341,7 @@ export default function Home() {
             <h2 id="partners-heading">A community that backs inclusion.</h2>
             <p>
               With support from PACE Farms for our multicultural program,
-              <br />
+              {" "}<br />
               and connections across the wider cricket and blind sports
               community.
             </p>

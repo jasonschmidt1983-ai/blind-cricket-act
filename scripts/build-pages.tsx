@@ -44,7 +44,7 @@ function htmlFor(route: string, notFound = false) {
   const metadata = `<title>${escape(title)}</title>\n<meta name="description" content="${escape(info.description)}" />\n${notFound ? '<meta name="robots" content="noindex" />' : `<link rel="canonical" href="${url}" />`}\n<meta property="og:type" content="website" />\n<meta property="og:site_name" content="Blind Cricket ACT" />\n<meta property="og:title" content="${escape(title)}" />\n<meta property="og:description" content="${escape(info.description)}" />\n<meta property="og:url" content="${url}" />\n<meta property="og:image" content="${origin + info.image}" />\n<meta name="twitter:card" content="summary_large_image" />\n<meta name="twitter:title" content="${escape(title)}" />\n<meta name="twitter:description" content="${escape(info.description)}" />\n<meta name="twitter:image" content="${origin + info.image}" />`;
   return template
     .replace(/<title>[\s\S]*?<\/title>/, "")
-    .replace(/<meta name="description"[^>]*>/, "")
+    .replace(/<meta\s+name="description"[^>]*>/, "")
     .replace("<!-- PAGE_METADATA -->", metadata)
     .replace(
       '<div id="root"></div>',
