@@ -159,14 +159,22 @@ export default function Home() {
               alt="Blind Cricket ACT players and community participants together at an outdoor cricket gathering"
               loading="lazy"
             />
-            <div className="image-note">
+            <a className="image-note" href="/news/game-shaped-by-sound/">
               <Radio size={25} aria-hidden="true" />
               <span>
                 Listen to the ball.
                 {" "}<br />
                 <strong>Feel the game.</strong>
+                <span className="sr-only">
+                  {" "}Read how sound shapes blind cricket
+                </span>
               </span>
-            </div>
+              <ArrowRight
+                className="image-note-arrow"
+                size={20}
+                aria-hidden="true"
+              />
+            </a>
           </div>
           <div className="explain-copy">
             <p className="eyebrow">SAME GAME. A DIFFERENT WAY TO PLAY.</p>
