@@ -46,7 +46,7 @@ export function StateTeamAnnouncement() {
         <p className="eyebrow">NCIC {stateTeam.year} · Team announced</p>
         <h2 id="state-team-heading">The squad for Ballarat.</h2>
         <p>
-          Congratulations to the 13 players selected to represent Blind Cricket
+          Congratulations to the {stateTeam.players.length} players selected to represent Blind Cricket
           ACT at the {stateTeam.year} {stateTeam.event}.
         </p>
         <div className="team-event-facts">
@@ -69,7 +69,7 @@ export function StateTeamAnnouncement() {
         </p>
       </div>
       <div className="squad-list-wrap">
-        <h3>NCIC 2027 selected squad</h3>
+        <h3 id="selected-squad" tabIndex={-1}>NCIC {stateTeam.year} selected squad</h3>
         <ol className="squad-list">
           {stateTeam.players.map(name => (
             <li key={name}>{name}</li>
@@ -95,6 +95,12 @@ export function StateTeamAnnouncement() {
         </figcaption>
       </figure>
       <div className="team-resource-links">
+        <a className="text-link" href="/fixtures/">
+          Fixtures and results <ArrowRight size={18} aria-hidden="true" />
+        </a>
+        <a className="text-link" href="/programs/pathways/">
+          How to play for the ACT <ArrowRight size={18} aria-hidden="true" />
+        </a>
         <a className="text-link" href={stateTeam.cricketActUrl}>
           Cricket ACT player profiles{" "}
           <ExternalLink size={18} aria-hidden="true" />

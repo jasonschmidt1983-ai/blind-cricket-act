@@ -2,12 +2,17 @@ import fs from "node:fs";
 import path from "node:path";
 import React from "react";
 import { renderToString } from "react-dom/server";
+import { validConfig } from "../client/src/lib/library";
 import App from "../client/src/App";
 import { pages } from "../shared/siteData";
 
 const root = process.cwd();
 const built = path.join(root, "dist/public");
 const output = path.join(root, "docs");
+const library = JSON.parse(fs.readFileSync(path.join(built, "club-library.json"), "utf8"));
+if (library !== null && !validConfig(library)) {
+  throw new Error("Expected null or a Supabase project URL and publishable key only.");
+}
 const origin = "https://blindcricket.com.au";
 const template = fs.readFileSync(path.join(built, "index.html"), "utf8");
 const escape = (value: string) =>
@@ -41,7 +46,7 @@ function htmlFor(route: string, notFound = false) {
   const title =
     route === "/" ? info.title : `${info.title} | Blind Cricket ACT`;
   const url = origin + (route === "/" ? "/" : `${route}/`);
-  const metadata = `<title>${escape(title)}</title>\n<meta name="description" content="${escape(info.description)}" />\n${notFound ? '<meta name="robots" content="noindex" />' : `<link rel="canonical" href="${url}" />`}\n<meta property="og:type" content="website" />\n<meta property="og:site_name" content="Blind Cricket ACT" />\n<meta property="og:title" content="${escape(title)}" />\n<meta property="og:description" content="${escape(info.description)}" />\n<meta property="og:url" content="${url}" />\n<meta property="og:image" content="${origin + info.image}" />\n<meta name="twitter:card" content="summary_large_image" />\n<meta name="twitter:title" content="${escape(title)}" />\n<meta name="twitter:description" content="${escape(info.description)}" />\n<meta name="twitter:image" content="${origin + info.image}" />`;
+  const metadata = `<title>${escape(title)}</title>\n<meta name="description" content="${escape(info.description)}" />\n${notFound || route === "/members" ? '<meta name="robots" content="noindex" />' : `<link rel="canonical" href="${url}" />`}\n<meta property="og:type" content="website" />\n<meta property="og:site_name" content="Blind Cricket ACT" />\n<meta property="og:title" content="${escape(title)}" />\n<meta property="og:description" content="${escape(info.description)}" />\n<meta property="og:url" content="${url}" />\n<meta property="og:image" content="${origin + info.image}" />\n<meta name="twitter:card" content="summary_large_image" />\n<meta name="twitter:title" content="${escape(title)}" />\n<meta name="twitter:description" content="${escape(info.description)}" />\n<meta name="twitter:image" content="${origin + info.image}" />`;
   return template
     .replace(/<title>[\s\S]*?<\/title>/, "")
     .replace(/<meta\s+name="description"[^>]*>/, "")
@@ -66,7 +71,7 @@ fs.writeFileSync(
 );
 fs.writeFileSync(
   path.join(output, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(route => `<url><loc>${origin}${route === "/" ? "/" : route + "/"}</loc></url>`).join("")}</urlset>\n`
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.filter(route => route !== "/members").map(route => `<url><loc>${origin}${route === "/" ? "/" : route + "/"}</loc></url>`).join("")}</urlset>\n`
 );
 const manifest = {
   routes: routes.map(route => ({

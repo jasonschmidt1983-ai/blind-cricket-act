@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import { clubContact, contactForm } from "../../../shared/siteData";
 
+import { enquiryTopics, topicFromSearch } from "../lib/enquiries";
+
 type Field = "name" | "email" | "topic" | "message";
 type Errors = Partial<Record<Field, string>>;
 type Status =
@@ -10,25 +12,18 @@ type Status =
   | { kind: "sent" }
   | { kind: "failed"; detail: string };
 
-const topics = [
-  "Playing or trying blind cricket",
-  "Volunteering",
-  "Sponsorship or support",
-  "The State Team",
-  "Programs and community sessions",
-  "Something else",
-];
-
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function validate(values: Record<Field, string>): Errors {
   const errors: Errors = {};
   if (!values.name.trim()) errors.name = "Enter your name.";
-  if (!values.email.trim()) errors.email = "Enter your email address so we can reply.";
+  if (!values.email.trim())
+    errors.email = "Enter your email address so we can reply.";
   else if (!emailPattern.test(values.email.trim()))
     errors.email = "Enter an email address like name@example.com.";
   if (!values.topic) errors.topic = "Choose what your message is about.";
-  if (!values.message.trim()) errors.message = "Enter your question or comment.";
+  if (!values.message.trim())
+    errors.message = "Enter your question or comment.";
   return errors;
 }
 
@@ -49,6 +44,12 @@ export function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
 
+  // Only recognise public topic codes. Never put contact details in the URL.
+  useEffect(() => {
+    const topic = topicFromSearch(window.location.search);
+    if (topic) setValues(previous => ({ ...previous, topic }));
+  }, []);
+
   // Move focus to the result message so screen-reader users hear the outcome.
   useEffect(() => {
     if (status.kind === "sent" || status.kind === "failed") {
@@ -60,7 +61,8 @@ export function ContactForm() {
 
   const update = (field: Field, value: string) => {
     setValues(current => ({ ...current, [field]: value }));
-    if (errors[field]) setErrors(current => ({ ...current, [field]: undefined }));
+    if (errors[field])
+      setErrors(current => ({ ...current, [field]: undefined }));
   };
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -83,7 +85,10 @@ export function ContactForm() {
     try {
       const response = await fetch(contactForm.endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify({
           access_key: contactForm.accessKey,
           subject: `Website enquiry: ${values.topic}`,
@@ -122,13 +127,30 @@ export function ContactForm() {
     ) : null;
 
   return (
-    <section className="contact-form-section" aria-labelledby="contact-form-heading">
+    <section
+      id="enquiry"
+      tabIndex={-1}
+      className="contact-form-section"
+      aria-labelledby="contact-form-heading"
+    >
       <h2 id="contact-form-heading">Send us a message</h2>
       <p>
         Ask a question or leave a comment and it will be emailed to the club.
         All fields are required.
       </p>
 
+      {values.topic === enquiryTopics.play && (
+        <p>
+          Let us know whether Canberra or Albury suits you. You can ask about
+          a meeting point, bringing a support person or borrowing equipment.
+        </p>
+      )}
+      {values.topic === enquiryTopics.sponsor && (
+        <p>
+          Tell us what you’d like to support and when. Please leave out banking
+          and payment details.
+        </p>
+      )}
       <div
         ref={statusRef}
         tabIndex={-1}
@@ -162,7 +184,11 @@ export function ContactForm() {
       >
         <input type="hidden" name="access_key" value={contactForm.accessKey} />
         <input type="hidden" name="subject" value="Website enquiry" />
-        <input type="hidden" name="from_name" value="Blind Cricket ACT website" />
+        <input
+          type="hidden"
+          name="from_name"
+          value="Blind Cricket ACT website"
+        />
         <div className="contact-honeypot" aria-hidden="true">
           <label>
             Leave this box empty
@@ -219,7 +245,7 @@ export function ContactForm() {
             onChange={event => update("topic", event.target.value)}
           >
             <option value="">Choose a topic</option>
-            {topics.map(topic => (
+            {Object.values(enquiryTopics).map(topic => (
               <option key={topic} value={topic}>
                 {topic}
               </option>
@@ -232,6 +258,23 @@ export function ContactForm() {
           )}
         </div>
 
+        {values.topic === enquiryTopics.play && !values.message && (
+          <button
+            type="button"
+            className="text-link"
+            onClick={() => {
+              update(
+                "message",
+                "I’d like to try blind cricket. When is the next beginner session, where would we meet and what should I bring?"
+              );
+              formRef.current
+                ?.querySelector<HTMLTextAreaElement>("#contact-message")
+                ?.focus();
+            }}
+          >
+            Use a first-session question I can edit
+          </button>
+        )}
         <div className="contact-field">
           <label htmlFor="contact-message">Your question or comment</label>
           <p className="contact-hint" id="contact-message-hint">
@@ -260,8 +303,8 @@ export function ContactForm() {
           <ArrowRight size={18} aria-hidden="true" />
         </button>
         <p className="contact-privacy">
-          Your message is delivered to {clubContact.email} through the
-          Web3Forms email service. We don’t store it on this website.
+          Your message is delivered to {clubContact.email} through the Web3Forms
+          email service. We don’t store it on this website.
         </p>
       </form>
     </section>

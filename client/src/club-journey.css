@@ -1,0 +1,107 @@
+.page-hero .page-hero-content h1 {
+  text-wrap: balance;
+}
+.journey-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 24px;
+}
+.journey-actions :is(a, button),
+.contact-form .text-link {
+  max-width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#enquiry,
+#selected-squad {
+  scroll-margin-top: 24px;
+}
+@media (scripting: none) {
+  .journey-actions button,
+  .contact-form button[type="button"] {
+    display: none;
+  }
+}
+
+/* Keep the HTML prospectus as the single source for print and screen. */
+@media print {
+  body:has(.prospectus)
+    :is(
+      .skip-link,
+      .accessibility-fab,
+      .utility-bar,
+      .site-header,
+      .breadcrumbs,
+      .journey-actions,
+      .page-hero-image,
+      .aside-card,
+      .resource-links,
+      .page-cta,
+      .site-footer
+    ) {
+    display: none !important;
+  }
+  body:has(.prospectus)
+    main
+    :is(.container, .page-hero-content, .content-split, .page-content) {
+    display: block !important;
+    padding: 0;
+    min-height: 0;
+  }
+  body:has(.prospectus) main :is(h1, h2, p, ul, li, section, div) {
+    color: #002855 !important;
+    background: white !important;
+    margin: 0 0 6pt;
+    font-size: 11pt;
+    line-height: 1.4;
+  }
+  body:has(.prospectus) main h1 {
+    font-size: 26pt;
+  }
+  body:has(.prospectus) main h2 {
+    font-size: 17pt;
+    margin-top: 14pt;
+  }
+  .content-section {
+    break-inside: avoid;
+  }
+}
+
+.container.members-area {
+  max-width: 48rem;
+  padding-block: 3rem 7rem;
+  overflow-wrap: anywhere;
+}
+.members-area h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+.club-library {
+  border-top: 4px solid var(--a11y-accent);
+  background: var(--a11y-soft);
+  color: var(--a11y-text);
+  padding: clamp(16px, 4vw, 32px);
+  margin-bottom: 2rem;
+}
+.club-library :is(.text-link, .button, .contact-form, .contact-field, input) {
+  min-width: 0;
+  max-width: 100%;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.club-library .journey-actions {
+  margin-bottom: 1rem;
+}
+.club-library [role="status"] {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+.club-library li {
+  margin: 12px 0;
+}
+.club-library button:disabled {
+  cursor: wait;
+}

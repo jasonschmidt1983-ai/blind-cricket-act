@@ -150,7 +150,7 @@ export default function Home() {
               Canberra and the surrounding region.
             </p>
             <div className="hero-actions">
-              <ButtonLink href="/play-cricket/register-interest/">
+              <ButtonLink href="/contact/?topic=play#enquiry">
                 Ask about playing
               </ButtonLink>
               <BallSoundButton />
@@ -443,7 +443,7 @@ export default function Home() {
               Help make cricket more accessible. Be part of what comes next.
             </p>
             <ButtonLink href="/support/sponsor/" secondary>
-              Become a Sponsor
+              Become a sponsor
             </ButtonLink>
           </div>
         </div>

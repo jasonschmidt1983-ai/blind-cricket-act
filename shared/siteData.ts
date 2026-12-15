@@ -77,6 +77,7 @@ export const navItems: { label: string; href: string }[] = [
   { label: "Home", href: "/" },
   { label: "Play Cricket", href: "/play-cricket" },
   { label: "Programs & Pathways", href: "/programs" },
+  { label: "State Team", href: "/state-team" },
   { label: "Fixtures & Results", href: "/fixtures" },
   { label: "News & Stories", href: "/news" },
   { label: "Support Us", href: "/support" },
@@ -142,14 +143,14 @@ export const pages: Record<string, PageData> = {
     ]
   ),
   "/play-cricket/get-started": page(
-    "Your first step onto the field.",
+    "Your first session.",
     "Get started",
     "You do not need to know the rules or have played cricket before. Start by asking about the next opportunity to give it a go.",
     "batting",
     [
       {
-        title: "Before you come",
-        body: "Contact Blind Cricket ACT through its official Facebook page to confirm the next session, venue and who to meet. Dates and locations are not yet published here, so please check before travelling.",
+        title: "1. Plan your visit",
+        body: "Use the club contact form or email us to confirm the next session, venue and who to meet. Dates and locations are not yet published here, so please check before travelling.",
         items: [
           "Ask whether the session is suitable for a first-time player.",
           "Confirm what clothing, footwear and equipment to bring.",
@@ -158,32 +159,32 @@ export const pages: Record<string, PageData> = {
         ],
       },
       {
-        title: "Start at your own pace",
-        body: "A first session is a chance to learn how the audible ball works, explore the basics and meet the cricket community. Ask for explanations or time to get familiar with the space. You do not have to arrive match-ready.",
+        title: "2. Get familiar with the ground",
+        body: "When you arrive, ask someone to walk you through the practice area. Take time to listen to the ball and learn the calls players use. You can ask for a demonstration or a verbal explanation before taking a turn.",
       },
       {
-        title: "Keep the first message simple",
-        body: "A message such as ‘I’m interested in trying blind cricket. What is the next step?’ is enough to begin. Do not send medical records, classification documents or other sensitive information through Facebook.",
+        title: "3. Decide what comes next",
+        body: "If you enjoyed the session, ask when you can practise again and what membership costs. You can also ask about volunteering or helping a family member take part.",
       },
     ]
   ),
   "/play-cricket/register-interest": page(
-    "Interested? Let’s talk cricket.",
+    "Try blind cricket.",
     "Register your interest",
-    "Ask about playing, a come-and-try session or getting involved. Your first step is an enquiry, not an online registration.",
+    "New to cricket? Ask about trying a session in Canberra or the Albury program before deciding whether to join.",
     "team",
     [
       {
-        title: "Make an enquiry",
-        body: "Use the official Blind Cricket ACT Facebook page to ask about the opportunity that interests you. You can begin with a general question about playing, volunteering or a community session.",
+        title: "Ask about a first visit",
+        body: "Use the contact form or email the club. Tell us which area suits you and ask when a beginner can come along. You don’t need a Facebook account or any cricket experience.",
       },
       {
         title: "What happens next",
-        body: "Ask the club to confirm current opportunities, the relevant contact and how to proceed. Sending a Facebook message does not register you as a player or reserve a place at a session.",
+        body: "An enquiry does not reserve a place or register you. Wait for confirmation of the date, cost, venue and who will meet you before travelling. Ask about bringing a support person or arranging a meeting point near public transport.",
       },
       {
         title: "Protect your personal information",
-        body: "This website has no registration form. Please do not send medical information, identity documents, a child’s personal details or payment information through a social-media message. If formal registration is needed, ask how the club handles it securely.",
+        body: "This website has no registration form. Please do not send medical information, identity documents, a child’s personal details or payment information through a general enquiry. If formal registration is needed, ask how the club handles it securely.",
       },
     ]
   ),
@@ -286,7 +287,7 @@ export const pages: Record<string, PageData> = {
       },
       {
         title: "Where and when is training?",
-        body: "Current dates, times and venues are being confirmed. Contact the official Blind Cricket ACT Facebook page before travelling. You can also ask about the Albury program.",
+        body: "Current dates, times and venues are being confirmed. Ask the club to confirm the details before travelling. You can also ask about the Albury program.",
       },
       {
         title: "What should I bring?",
@@ -302,7 +303,7 @@ export const pages: Record<string, PageData> = {
       },
       {
         title: "Can I register or pay on this website?",
-        body: "No. This is a public information website, with no registration or payment facilities. Use the official Facebook page for a general enquiry and ask for the appropriate secure next step.",
+        body: "No. This is a public information website, with no registration or payment facilities. Use the contact form for a general enquiry and ask for the appropriate secure next step.",
       },
       {
         title: "How do I raise a safety concern?",
@@ -556,11 +557,11 @@ export const pages: Record<string, PageData> = {
     [
       {
         title: "Check the official arrangements",
-        body: "Our NCIC sponsorship appeal seeks $2,000 to help get the full team to the tournament and reduce the financial burden on players. We do not expect one supporter to cover the whole amount: any contribution helps. Email BlindCricketACT@gmail.com to confirm how to contribute through an authorised channel. This website does not take payments or publish bank details.",
+        body: "Support can help players meet the cost of travelling to the National Cricket Inclusion Championships. Email BlindCricketACT@gmail.com to confirm how to contribute through an authorised channel. This website does not take payments or publish bank details.",
       },
       {
         title: "Understand your contribution",
-        body: "Ask how support would be used and what acknowledgement or receipt is available. Tax deductibility has not been established on this website, so do not assume a contribution is tax-deductible.",
+        body: "Ask how support would be used and what acknowledgement or receipt is available. Blind Cricket ACT is not a deductible gift recipient.",
       },
       {
         title: "Other ways to help",
@@ -569,31 +570,44 @@ export const pages: Record<string, PageData> = {
     ]
   ),
   "/support/sponsor": page(
-    "Back a more inclusive game.",
-    "Sponsorship enquiries",
-    "The ball has a sound. Your support has an impact. Help our players build confidence, connect with community and proudly represent the ACT.",
+    "Sponsor Blind Cricket ACT.",
+    "Sponsorship prospectus",
+    "Help a new player hear the ball for the first time or help the ACT squad travel to the national championships.",
     "action",
     [
       {
-        title: "Why partner with us?",
-        body: "Your support connects your organisation with inclusive values and practical community impact. Blind Cricket ACT provides a supportive environment where players develop skills, build confidence and form lasting connections. Sponsorship strengthens opportunities across the ACT and our second base in Albury, from junior participation and training to community capacity building and national competition.",
+        title: "From local nets to Ballarat",
+        body: `At training, players listen for the ball and call to each other as they run. This season, ${stateTeam.players.length} players have been selected to represent the ACT at the National Cricket Inclusion Championships in ${stateTeam.location}, ${stateTeam.dates}.`,
       },
       {
-        title: "Help us reach the NCIC",
-        body: "Our appeal seeks $2,000 to help get the full team to the tournament. We do not expect one supporter to cover the full amount. Contributions of any size help reduce the financial burden on players; the examples below describe the areas support can assist, not fixed commercial sponsorship packages or a live funding-progress report.",
+        title: "What your business can support",
+        body: "Tell us what your business can offer. We can discuss financial support or goods and services that meet a current club need.",
         items: [
-          "$100 helps cover essential team expenses.",
-          "$250 contributes towards tournament registration and equipment.",
-          "$500 helps with travel and accommodation.",
-          "$1,000 contributes half of the appeal target.",
-          "$2,000 meets the appeal target.",
+          "Travel and accommodation for the ACT squad.",
+          "Tournament registration and equipment for training.",
+          "Introductory cricket sessions in Canberra and the Albury region.",
         ],
       },
       {
-        title: "Build a partnership with purpose",
-        body: "Contact Blind Cricket ACT at BlindCricketACT@gmail.com to discuss your support, community involvement and appropriate recognition. Sponsorship arrangements and benefits are agreed directly with the club. No application or payment information is collected on this website, and tax deductibility must be confirmed rather than assumed.",
+        title: "Our supporters",
+        body: "Lord’s Taverners ACT is acknowledged as the State Team sponsor in our squad announcement. PACE Farms supports our multicultural program.",
+      },
+      {
+        title: "Agree on the details",
+        body: "Tell us your priorities and timing. We’ll discuss the contribution, how it will be used and how the club can recognise your support. The club and sponsor agree on these details before making a commitment.",
+      },
+      {
+        title: "Contact Blind Cricket ACT",
+        body: `Email ${clubContact.email} or visit blindcricket.com.au/contact/. Our ABN is 32 529 771 078. Blind Cricket ACT is not a deductible gift recipient. We don’t take payments on this site.`,
       },
     ]
+  ),
+  "/members": page(
+    "Members area",
+    "Members",
+    "Access information for the private Blind Cricket ACT document library.",
+    "team",
+    []
   ),
   "/about": page(
     "More than a game. A community.",
