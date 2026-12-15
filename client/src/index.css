@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./accessibility.css";
 @import "./club-people.css";
+@import "./club-journey.css";
 
 @font-face {
   font-family: Barlow;
@@ -280,7 +281,7 @@ main:focus {
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 23px;
+  gap: 16px;
   flex: 1;
   justify-content: flex-end;
 }

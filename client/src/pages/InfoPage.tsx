@@ -9,6 +9,7 @@ import {
   type PageData,
 } from "../../../shared/siteData";
 import { BoardProfiles, StateTeamAnnouncement } from "../components/ClubPeople";
+import { EnquiryActions } from "../components/EnquiryActions";
 import { ContactForm } from "../components/ContactForm";
 
 const integrityUrl =
@@ -379,7 +380,9 @@ export default function InfoPage({ path }: { path: string }) {
 
   return (
     <>
-      <section className="page-hero">
+      <section
+        className={normalizedPath === "/support/sponsor" ? "page-hero prospectus" : "page-hero"}
+      >
         <div className="container page-hero-grid">
           <div className="page-hero-content">
             <nav className="breadcrumbs" aria-label="Breadcrumb">
@@ -410,6 +413,7 @@ export default function InfoPage({ path }: { path: string }) {
             <p className="eyebrow">{data.eyebrow}</p>
             <h1>{data.title}</h1>
             <p className="page-description">{data.description}</p>
+            <EnquiryActions path={normalizedPath} />
           </div>
           <div className="page-hero-image">
             <img src={data.image} alt={data.alt} width="1200" height="800" />
@@ -592,7 +596,7 @@ export default function InfoPage({ path }: { path: string }) {
           )}
         </div>
       </section>
-      <PageCta safety={normalizedPath === "/safety"} />
+      {normalizedPath !== "/contact" && <PageCta safety={normalizedPath === "/safety"} />}
     </>
   );
 }
