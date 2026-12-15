@@ -4,7 +4,7 @@ import {
   CalendarDays,
   HeartHandshake,
   MapPin,
-  Pause,
+  Square,
   Radio,
   Users,
 } from "lucide-react";
@@ -13,14 +13,14 @@ import { stateTeam } from "../../../shared/siteData";
 
 const involvement = [
   {
-    title: "Play Cricket",
+    title: "Play cricket",
     description: "Find your team. Discover what you can do.",
     href: "/play-cricket/get-started/",
     image: "/images/act-action.webp",
     alt: "Two ACT blind cricket players in blue and yellow running together on the field",
   },
   {
-    title: "Come and Try",
+    title: "Come and try",
     description: "A bat, an audible ball and a warm welcome.",
     href: "/play-cricket/register-interest/",
     image: "/images/act-community-session.webp",
@@ -34,7 +34,7 @@ const involvement = [
     alt: "Blind Cricket ACT team together on the grass wearing blue-and-yellow uniforms",
   },
   {
-    title: "Support Us",
+    title: "Support us",
     description: "Help open the game to more people.",
     href: "/support/",
     image: "/images/act-members.webp",
@@ -43,11 +43,11 @@ const involvement = [
 ];
 
 /**
- * "Listen to the ball. Feel the game." badge: plays a short recording of a
+ * Plays a short recording of a
  * blind cricket ball being bowled at a Blind Cricket ACT net session.
  * Sound only plays when someone presses the button (never autoplay).
  */
-function BallSoundBadge() {
+function BallSoundButton() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -86,33 +86,26 @@ function BallSoundBadge() {
     <>
       <button
         type="button"
-        className={`image-note${playing ? " is-playing" : ""}`}
-        aria-pressed={playing}
+        className="ball-sound"
+        aria-describedby="ball-description"
         onClick={toggle}
       >
         {playing ? (
-          <Pause size={25} aria-hidden="true" />
+          <Square size={20} aria-hidden="true" />
         ) : (
-          <Radio size={25} aria-hidden="true" />
+          <Radio size={22} aria-hidden="true" />
         )}
-        <span>
-          Listen to the ball.
-          {" "}<br />
-          <strong>Feel the game.</strong>
-          <span className="sr-only">
-            {" "}
-            {playing
-              ? "Stop the sound of the blind cricket ball"
-              : "Play the sound of a blind cricket ball being bowled"}
-          </span>
-        </span>
+        {playing ? "Stop sound" : "Hear the ball"}
       </button>
+      <span id="ball-description" className="sr-only">
+        A three-second recording of a blind cricket ball being bowled at training.
+      </span>
       <audio
         ref={audioRef}
         src="/audio/blind-cricket-ball.mp3"
         preload="none"
       />
-      <p className="sr-only" role="status" aria-live="polite">
+      <p className={failed ? "sound-error" : "sr-only"} role="status" aria-live="polite">
         {failed
           ? "Sorry, the sound could not be played on this device."
           : playing
@@ -138,8 +131,7 @@ export default function Home() {
         <div className="container hero-inner">
           <div className="hero-copy">
             <p className="eyebrow">
-              <span className="eyebrow-line" /> DIFFERENT VISION. SAME LOVE OF
-              THE GAME.
+              <span className="eyebrow-line" /> Different vision. Same love of the game.
             </p>
             <h1 id="hero-heading">
               Blind cricket is
@@ -161,17 +153,12 @@ export default function Home() {
               <ButtonLink href="/play-cricket/register-interest/">
                 Ask about playing
               </ButtonLink>
-              <a href="/support/volunteer/" className="hero-secondary">
-                Volunteer <ArrowRight size={18} aria-hidden="true" />
-              </a>
-              <a href="/support/donate/" className="hero-secondary">
-                Donate <HeartHandshake size={18} aria-hidden="true" />
-              </a>
+              <BallSoundButton />
             </div>
           </div>
         </div>
         <div className="hero-photo-label">
-          <span className="small-dot" /> ONE TEAM. EVERY POSSIBILITY.
+          <span className="small-dot" /> One team. Every possibility.
         </div>
       </section>
       <div className="welcome-strip">
@@ -180,9 +167,14 @@ export default function Home() {
             <Users size={22} aria-hidden="true" />
             <strong>A game for you. A community for everyone.</strong>
           </span>
-          <span className="welcome-detail">
-            All abilities. All backgrounds. No experience needed.
-          </span>
+          <div className="welcome-links">
+            <a href="/support/volunteer/">
+              Volunteer <ArrowRight size={18} aria-hidden="true" />
+            </a>
+            <a href="/support/donate/">
+              Donate <HeartHandshake size={18} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
 
@@ -193,7 +185,7 @@ export default function Home() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">YOUR PLACE IN THE TEAM</p>
+              <p className="eyebrow">Your place in the team</p>
               <h2 id="involved-heading">
                 There’s more than one way
                 {" "}<br />
@@ -208,7 +200,7 @@ export default function Home() {
           </div>
           <div className="involvement-grid">
             {involvement.map((item, index) => (
-              <a className="involvement-card" href={item.href} key={item.title}>
+              <article className="involvement-card" key={item.title}>
                 <div className="involvement-image">
                   <img src={item.image} alt={item.alt} loading="lazy" />
                   <span className="card-number" aria-hidden="true">
@@ -217,14 +209,14 @@ export default function Home() {
                 </div>
                 <div className="involvement-content">
                   <h3>
-                    {item.title}
+                    <a className="card-link" href={item.href}>{item.title}</a>
                     <span className="card-arrow">
                       <ArrowRight size={21} aria-hidden="true" />
                     </span>
                   </h3>
                   <p>{item.description}</p>
                 </div>
-              </a>
+              </article>
             ))}
           </div>
         </div>
@@ -241,10 +233,9 @@ export default function Home() {
               alt="Blind Cricket ACT players and community participants together at an outdoor cricket gathering"
               loading="lazy"
             />
-            <BallSoundBadge />
           </div>
           <div className="explain-copy">
-            <p className="eyebrow">SAME GAME. A DIFFERENT WAY TO PLAY.</p>
+            <p className="eyebrow">How blind cricket works</p>
             <h2 id="explain-heading">
               Built on sound.
               {" "}<br />
@@ -282,7 +273,7 @@ export default function Home() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">SEE YOU AT THE CREASE</p>
+              <p className="eyebrow">See you at the crease</p>
               <h2 id="activity-heading">What’s coming up.</h2>
             </div>
             <a className="text-link" href="/fixtures/">
@@ -303,7 +294,7 @@ export default function Home() {
                   <CalendarDays size={27} aria-hidden="true" />
                 </span>
                 <div>
-                  <span className="badge">TRAINING</span>
+                  <span className="badge">Training</span>
                   <h3>Your next session starts here</h3>
                   <p>
                     <MapPin size={14} aria-hidden="true" /> Canberra &
@@ -323,7 +314,7 @@ export default function Home() {
                   <Users size={27} aria-hidden="true" />
                 </span>
                 <div>
-                  <span className="badge">COME & TRY</span>
+                  <span className="badge">Come and try</span>
                   <h3>Curious? Come give it a go.</h3>
                   <p>Beginners and support people welcome</p>
                   <span className="activity-status">
@@ -338,7 +329,7 @@ export default function Home() {
                 </span>
                 <div>
                   <span className="badge">
-                    STATE TEAM · NCIC {stateTeam.year}
+                    State team · NCIC {stateTeam.year}
                   </span>
                   <h3>Our squad for Ballarat is announced.</h3>
                   <p>
@@ -362,7 +353,7 @@ export default function Home() {
         <div className="container">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">FROM OUR COMMUNITY</p>
+              <p className="eyebrow">From our community</p>
               <h2 id="stories-heading">More than a game.</h2>
             </div>
             <a className="text-link" href="/news/">
@@ -385,7 +376,7 @@ export default function Home() {
           />
         </div>
         <div className="community-copy">
-          <p className="eyebrow">COMMUNITY & INCLUSION</p>
+          <p className="eyebrow">Community and inclusion</p>
           <h2 id="community-heading">
             Different backgrounds.
             {" "}<br />
@@ -412,7 +403,7 @@ export default function Home() {
       >
         <div className="container">
           <div className="partners-heading">
-            <p className="eyebrow">STRONGER TOGETHER</p>
+            <p className="eyebrow">Stronger together</p>
             <h2 id="partners-heading">A community that backs inclusion.</h2>
             <p>
               With support from PACE Farms for our multicultural program,
