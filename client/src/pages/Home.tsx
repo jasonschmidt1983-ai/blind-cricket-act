@@ -159,7 +159,7 @@ export default function Home() {
             </p>
             <div className="hero-actions">
               <ButtonLink href="/play-cricket/register-interest/">
-                Register to play
+                Ask about playing
               </ButtonLink>
               <a href="/support/volunteer/" className="hero-secondary">
                 Volunteer <ArrowRight size={18} aria-hidden="true" />
