@@ -10,11 +10,11 @@
     },
     {
       "path": "/play-cricket/get-started",
-      "title": "Your first step onto the field."
+      "title": "Your first session."
     },
     {
       "path": "/play-cricket/register-interest",
-      "title": "Interested? Let’s talk cricket."
+      "title": "Try blind cricket."
     },
     {
       "path": "/play-cricket/training",
@@ -86,7 +86,11 @@
     },
     {
       "path": "/support/sponsor",
-      "title": "Back a more inclusive game."
+      "title": "Sponsor Blind Cricket ACT."
+    },
+    {
+      "path": "/members",
+      "title": "Members area"
     },
     {
       "path": "/about",
