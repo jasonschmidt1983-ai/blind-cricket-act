@@ -145,7 +145,7 @@ html:is(
     .pathway-list li,
     .badge,
     .activity-icon,
-    .image-note,
+    .ball-sound,
     .dialog-content,
     .preference-button
   ) {
@@ -192,7 +192,6 @@ html:is(
     .country-acknowledgment,
     .footer-bottom,
     .brand-region,
-    .welcome-detail,
     .breadcrumbs,
     .breadcrumb,
     .breadcrumbs li + li::before,
@@ -237,7 +236,7 @@ html:is(
     .contact-card,
     .program-card,
     .empty-state,
-    .image-note,
+    .ball-sound,
     .badge
   ) {
   border: 1px solid var(--a11y-border);
@@ -806,7 +805,7 @@ html[data-text-size]:not([data-text-size="100"])
     .page-cta-inner,
     .activity-item p,
     .story-foot,
-    .image-note
+    .ball-sound
   ) {
   flex-wrap: wrap;
 }
@@ -845,7 +844,7 @@ html[data-text-size]:not([data-text-size="100"])
 }
 
 html[data-text-size]:not([data-text-size="100"])
-  :is(.involvement-content h3, .hero .eyebrow, .image-note) {
+  :is(.involvement-content h3, .hero .eyebrow) {
   flex-wrap: wrap;
 }
 
@@ -853,7 +852,7 @@ html[data-text-size]:not([data-text-size="100"])
   :is(
     .button,
     .text-link,
-    .hero-secondary,
+    .ball-sound,
     .subnav a,
     .mobile-nav a,
     .search-results a,
@@ -949,6 +948,11 @@ html[data-text-size]:not([data-text-size="100"]) .search-results a > span {
   min-width: 0;
 }
 
+/* Avoid placing the caption over enlarged text or buttons. */
+html[data-text-size]:not([data-text-size="100"]) .hero-photo-label {
+  display: none;
+}
+
 /* The native disclosure replaces crowded desktop links as soon as text is enlarged. */
 html[data-text-size]:not([data-text-size="100"]) .desktop-nav {
   display: none;
@@ -991,10 +995,6 @@ html[data-text-size]:not([data-text-size="100"])
   }
   html[data-text-size]:not([data-text-size="100"]) .community-section {
     grid-template-columns: minmax(0, 1fr);
-  }
-  html[data-text-size]:not([data-text-size="100"]) .image-note {
-    position: static;
-    margin-top: 12px;
   }
   html[data-text-size]:not([data-text-size="100"]) .explain-image {
     height: auto;

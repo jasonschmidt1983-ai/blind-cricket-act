@@ -69,9 +69,9 @@ export function SiteLayout({
         Skip to content
       </a>
       <div className="site-page">
-        <div className="utility-bar">
+        <div className="utility-bar" role="region" aria-label="Club and accessibility">
           <div className="container utility-inner">
-            <span>CRICKET. CONNECTION. COMMUNITY.</span>
+            <span>Cricket. Connection. Community.</span>
             <div>
               <span className="utility-location">
                 <MapPin size={13} aria-hidden="true" /> Canberra & surrounding
@@ -163,7 +163,7 @@ export function SiteLayout({
           <div className="container">
             <div className="footer-top">
               <div>
-                <p className="eyebrow">A PLACE FOR EVERY PLAYER</p>
+                <p className="eyebrow">A place for every player</p>
                 <h2>
                   Part of a team.
                   {" "}<br />
@@ -286,20 +286,22 @@ export function StoryCards({ limit }: { limit?: number }) {
   return (
     <div className="story-grid">
       {stories.slice(0, limit ?? stories.length).map(story => (
-        <a className="story-card" href={`${story.href}/`} key={story.href}>
+        <article className="story-card" key={story.href}>
           <div className="story-image">
             <img src={story.image} alt={story.alt} loading="lazy" />
           </div>
           <div className="story-content">
             <span className="story-category">{story.category}</span>
-            <h3>{story.title}</h3>
+            <h3>
+              <a className="card-link" href={`${story.href}/`}>{story.title}</a>
+            </h3>
             <p>{story.description}</p>
             <div className="story-foot">
               <span>{story.readTime}</span>
               <ArrowRight size={20} aria-hidden="true" />
             </div>
           </div>
-        </a>
+        </article>
       ))}
     </div>
   );
