@@ -322,7 +322,7 @@ html:is(
     .filters button:not([aria-pressed="true"]),
     .filter-bar button:not([aria-pressed="true"]),
     .tabs button:not([aria-pressed="true"]):not([aria-selected="true"]),
-    .fixtures-tabs button:not([aria-pressed="true"]),
+    .fixtures-tabs button[aria-selected="false"],
     .dialog-close,
     .icon-button:not(.mobile-nav-disclosure[open] > summary),
     .utility-inner button

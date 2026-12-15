@@ -225,6 +225,11 @@ export function ContactForm() {
               </option>
             ))}
           </select>
+          {values.topic && (
+            <p className="contact-hint" aria-hidden="true">
+              Selected topic: {values.topic}
+            </p>
+          )}
         </div>
 
         <div className="contact-field">

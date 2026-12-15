@@ -101,7 +101,7 @@ export function SiteLayout({
                 <a
                   key={item.href}
                   href={item.href}
-                  aria-current={isActive(item.href) ? "page" : undefined}
+                  aria-current={path === item.href ? "page" : isActive(item.href) ? "true" : undefined}
                 >
                   {item.label}
                 </a>
@@ -116,7 +116,20 @@ export function SiteLayout({
               >
                 <Search size={21} />
               </button>
-              <details className="mobile-nav-disclosure">
+              <details
+                className="mobile-nav-disclosure"
+                onBlur={event => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) {
+                    event.currentTarget.open = false;
+                  }
+                }}
+                onKeyDown={event => {
+                  if (event.key !== "Escape" || !event.currentTarget.open) return;
+                  event.preventDefault();
+                  event.currentTarget.open = false;
+                  event.currentTarget.querySelector("summary")?.focus();
+                }}
+              >
                 <summary
                   className="icon-button mobile-menu-trigger"
                   aria-label="Main navigation menu"
@@ -132,7 +145,7 @@ export function SiteLayout({
                     <a
                       key={item.href}
                       href={item.href}
-                      aria-current={isActive(item.href) ? "page" : undefined}
+                      aria-current={path === item.href ? "page" : isActive(item.href) ? "true" : undefined}
                     >
                       {item.label}
                       <ArrowRight size={17} aria-hidden="true" />

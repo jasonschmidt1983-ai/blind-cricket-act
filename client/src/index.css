@@ -227,7 +227,7 @@ main:focus {
   color: white;
   font-size: 0.6875rem;
   letter-spacing: 0.04em;
-  min-height: 35px;
+  min-height: 44px;
   padding: 0 4px;
 }
 .utility-inner button:hover {
@@ -1088,7 +1088,7 @@ button.image-note.is-playing svg {
   gap: 25px;
 }
 .footer-bottom a {
-  min-height: 30px;
+  min-height: 44px;
   display: flex;
   align-items: center;
 }
@@ -1788,10 +1788,10 @@ button.image-note.is-playing svg {
     font-size: 0.45625rem;
   }
   .header-tools {
-    gap: 0;
+    gap: 8px;
   }
   .icon-button {
-    width: 42px;
+    width: 44px;
   }
   .hero {
     min-height: unset;
@@ -2604,4 +2604,27 @@ button.image-note.is-playing svg {
   .contact-form-section {
     padding: 22px 18px;
   }
+}
+
+/* Keep the active state visible across all display preferences. */
+.filters button[aria-pressed="true"],
+.tabs button[aria-selected="true"] {
+  text-decoration: underline 0.14em;
+  text-underline-offset: 0.2em;
+}
+.desktop-nav a::after {
+  background: currentColor;
+}
+.desktop-nav a,
+.breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+html:not([data-color-mode="high"]):not([data-color-mode="negative"]):not([data-color-mode="light"]) .hero-photo-label {
+  background: var(--navy);
+  padding: 6px 12px;
+  font-size: 0.8125rem;
 }
