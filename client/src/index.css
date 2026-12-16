@@ -2266,30 +2266,42 @@ article.story-card {
   }
 }
 
-.real-partners {
-  grid-template-columns: repeat(3, 1fr);
-  gap: 50px;
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 35px 0 42px;
+.club-backing, .supporter-links {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 1rem;
+}
+.club-backing {
+  margin: 2rem auto;
+  max-width: 66rem;
+  text-align: center;
+}
+.club-backing h3 {
+  font-size: 1.25rem;
+  padding-bottom: .75rem;
+  border-bottom: 2px solid var(--yellow);
+}
+.supporter-links {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .partner-logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 94px;
-  padding: 10px;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .5rem;
+  padding: 1rem .5rem;
+  font-size: .9375rem;
 }
 .partner-logo img {
-  max-height: 78px;
-  max-width: 210px;
-  width: auto;
-  height: auto;
+  width: min(100%, 12rem);
+  height: 7rem;
   object-fit: contain;
 }
-.partner-logo:first-child img {
-  max-height: 88px;
-  border-radius: 3px;
+@media (max-width: 58rem) {
+  .club-backing { grid-template-columns: 1fr; }
+}
+@media (max-width: 40rem) {
+  .supporter-links { grid-template-columns: 1fr; gap: 0; }
 }
 .partner-logo:hover {
   background: var(--cream);
@@ -2316,36 +2328,10 @@ article.story-card {
   .subnav > .container {
     padding: 0 24px;
   }
-  .real-partners {
-    gap: 15px;
-  }
-  .partner-logo img {
-    max-width: 150px;
-    max-height: 58px;
-  }
-  .partner-logo:first-child img {
-    max-height: 68px;
-  }
-  .partner-logo {
-    padding: 8px;
-    min-height: 78px;
-  }
 }
 @media (max-width: 420px) {
   .subnav > .container {
     padding: 0 20px;
-  }
-  .real-partners {
-    grid-template-columns: 1fr;
-    gap: 8px;
-    padding: 20px 0;
-  }
-  .partner-logo img {
-    max-width: 200px;
-    max-height: 68px;
-  }
-  .partner-logo:first-child img {
-    max-height: 78px;
   }
 }
 

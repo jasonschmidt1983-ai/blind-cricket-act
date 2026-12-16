@@ -589,8 +589,8 @@ export const pages: Record<string, PageData> = {
         ],
       },
       {
-        title: "Our supporters",
-        body: "Lord’s Taverners ACT is acknowledged as the State Team sponsor in our squad announcement. PACE Farms supports our multicultural program.",
+        title: "Sponsors and supporters",
+        body: "Lord’s Taverners ACT sponsors our State Team. Pace Farm supports our multicultural program.",
       },
       {
         title: "Agree on the details",
