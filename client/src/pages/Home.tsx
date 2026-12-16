@@ -405,38 +405,30 @@ export default function Home() {
           <div className="partners-heading">
             <p className="eyebrow">Stronger together</p>
             <h2 id="partners-heading">A community that backs inclusion.</h2>
-            <p>
-              With support from PACE Farms for our multicultural program,
-              {" "}<br />
-              and connections across the wider cricket and blind sports
-              community.
-            </p>
           </div>
-          <div className="partner-grid real-partners">
-            <a href="/programs/multicultural/" className="partner-logo">
-              <img
-                src="/images/pace-logo.webp"
-                alt="Pace Farm — support for our multicultural program"
-                loading="lazy"
-              />
-            </a>
-            <a href={stateTeam.cricketActUrl} className="partner-logo">
-              <img
-                src="/images/cricket-act-logo.webp"
-                alt="Cricket ACT — blind cricket in our region"
-                loading="lazy"
-              />
-            </a>
-            <a
-              href="https://blindsportsaustralia.com.au/blind-cricket/"
-              className="partner-logo"
-            >
-              <img
-                src="/images/blind-sports-logo.webp"
-                alt="Blind Sports Australia — the wider inclusive sports community"
-                loading="lazy"
-              />
-            </a>
+          <div className="club-backing">
+            <div>
+              <h3>Sponsors</h3>
+              <a href="https://www.lordstavernersact.org.au/" className="partner-logo">
+                <img src="/images/lords-taverners-act.png" alt="Lord’s Taverners ACT" loading="lazy" />
+                <span>State Team sponsor</span>
+              </a>
+            </div>
+            <div>
+              <h3>Supporters</h3>
+              <div className="supporter-links">
+                <a href="https://www.pacefarm.com/" className="partner-logo">
+                  <img src="/images/pace-logo.webp" alt="Pace Farm" loading="lazy" />
+                  <span>Multicultural program</span>
+                </a>
+                <a href={stateTeam.cricketActUrl} className="partner-logo">
+                  <img src="/images/cricket-act-logo.webp" alt="Cricket ACT" loading="lazy" />
+                </a>
+                <a href="https://blindsportsaustralia.com.au/blind-cricket/" className="partner-logo">
+                  <img src="/images/blind-sports-logo.webp" alt="Blind Sports Australia" loading="lazy" />
+                </a>
+              </div>
+            </div>
           </div>
           <div className="partner-bottom">
             <p>
