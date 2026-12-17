@@ -10,7 +10,6 @@ import {
 } from "../../../shared/siteData";
 import { BoardProfiles, StateTeamAnnouncement } from "../components/ClubPeople";
 import { EnquiryActions } from "../components/EnquiryActions";
-import { ContactForm } from "../components/ContactForm";
 
 const integrityUrl =
   "https://blindsportsaustralia.com.au/national-integrity-framework/";
@@ -300,7 +299,16 @@ function PublicResources({ path }: { path: string }) {
   if (path === "/contact") {
     return (
       <>
-      <ContactForm />
+      <section className="resource-links prose" id="enquiry" tabIndex={-1}>
+        <h2>Email Blind Cricket ACT</h2>
+        <p>
+          The online enquiry form is temporarily unavailable. Email the club at{" "}
+          <a href={clubContact.emailUrl} style={{ overflowWrap: "anywhere" }}>
+            {clubContact.email}
+          </a>.
+        </p>
+        <p>Keep your enquiry general. Please leave out medical records, payment details and private information about children.</p>
+      </section>
       <section className="resource-links prose">
         <h2>Looking for something specific?</h2>
         <ul className="section-list">
