@@ -1,14 +1,14 @@
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import {
   ArrowRight,
   CalendarDays,
   HeartHandshake,
   MapPin,
-  Square,
   Radio,
   Users,
 } from "lucide-react";
 import { ButtonLink, StoryCards } from "../components/SiteLayout";
+import BallExplainer from "../components/BallExplainer";
 import { stateTeam } from "../../../shared/siteData";
 
 const involvement = [
@@ -41,80 +41,6 @@ const involvement = [
     alt: "Three Blind Cricket ACT members standing together in blue-and-yellow club polo shirts",
   },
 ];
-
-/**
- * Plays a short recording of a
- * blind cricket ball being bowled at a Blind Cricket ACT net session.
- * Sound only plays when someone presses the button (never autoplay).
- */
-function BallSoundButton() {
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    const stop = () => setPlaying(false);
-    audio.addEventListener("ended", stop);
-    audio.addEventListener("pause", stop);
-    return () => {
-      audio.removeEventListener("ended", stop);
-      audio.removeEventListener("pause", stop);
-    };
-  }, []);
-
-  const toggle = async () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (playing) {
-      audio.pause();
-      audio.currentTime = 0;
-      return;
-    }
-    try {
-      audio.currentTime = 0;
-      await audio.play();
-      setFailed(false);
-      setPlaying(true);
-    } catch {
-      setFailed(true);
-    }
-  };
-
-  return (
-    <>
-      <button
-        type="button"
-        className="ball-sound"
-        aria-describedby="ball-description"
-        onClick={toggle}
-      >
-        {playing ? (
-          <Square size={20} aria-hidden="true" />
-        ) : (
-          <Radio size={22} aria-hidden="true" />
-        )}
-        {playing ? "Stop sound" : "Hear the ball"}
-      </button>
-      <span id="ball-description" className="sr-only">
-        A three-second recording of a blind cricket ball being bowled at training.
-      </span>
-      <audio
-        ref={audioRef}
-        src="/audio/blind-cricket-ball.mp3"
-        preload="none"
-      />
-      <p className={failed ? "sound-error" : "sr-only"} role="status" aria-live="polite">
-        {failed
-          ? "Sorry, the sound could not be played on this device."
-          : playing
-            ? "Playing the sound of a blind cricket ball."
-            : ""}
-      </p>
-    </>
-  );
-}
 
 export default function Home() {
   return (
@@ -153,7 +79,7 @@ export default function Home() {
               <ButtonLink href="/contact/?topic=play#enquiry">
                 Ask about playing
               </ButtonLink>
-              <BallSoundButton />
+              <a className="ball-sound" href="#explore-the-ball"><Radio size={22} aria-hidden="true" /> Explore the ball</a>
             </div>
           </div>
         </div>
@@ -177,6 +103,46 @@ export default function Home() {
           </div>
         </div>
       </div>
+
+      <section
+        className="section explain-section"
+        id="explore-the-ball"
+        tabIndex={-1}
+        aria-labelledby="explain-heading"
+      >
+        <div className="container explain-grid">
+          <BallExplainer />
+          <div className="explain-copy">
+            <p className="eyebrow">How blind cricket works</p>
+            <h2 id="explain-heading">
+              Built on sound.
+              {" "}<br />
+              Powered by teamwork.
+            </h2>
+            <p>
+              Blind cricket is cricket adapted for people who are blind or have
+              low vision. An audible ball and clear communication bring the game
+              to life.
+            </p>
+            <p>
+              It’s the familiar joy of a great shot, a shared celebration and
+              being part of a team. You don’t need to have played before. We’ll
+              help you find your feet.
+            </p>
+            <div className="feature-row">
+              <span>
+                <Radio size={19} aria-hidden="true" /> An audible ball
+              </span>
+              <span>
+                <Users size={19} aria-hidden="true" /> A supportive team
+              </span>
+            </div>
+            <a className="text-link" href="/play-cricket/">
+              Discover blind cricket <ArrowRight size={20} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
 
       <section
         className="section involved-section"
@@ -218,50 +184,6 @@ export default function Home() {
                 </div>
               </article>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="section explain-section"
-        aria-labelledby="explain-heading"
-      >
-        <div className="container explain-grid">
-          <div className="explain-image">
-            <img
-              src="/images/act-community-session.webp"
-              alt="Blind Cricket ACT players and community participants together at an outdoor cricket gathering"
-              loading="lazy"
-            />
-          </div>
-          <div className="explain-copy">
-            <p className="eyebrow">How blind cricket works</p>
-            <h2 id="explain-heading">
-              Built on sound.
-              {" "}<br />
-              Powered by teamwork.
-            </h2>
-            <p>
-              Blind cricket is cricket adapted for people who are blind or have
-              low vision. An audible ball and clear communication bring the game
-              to life.
-            </p>
-            <p>
-              It’s the familiar joy of a great shot, a shared celebration and
-              being part of a team. You don’t need to have played before. We’ll
-              help you find your feet.
-            </p>
-            <div className="feature-row">
-              <span>
-                <Radio size={19} aria-hidden="true" /> An audible ball
-              </span>
-              <span>
-                <Users size={19} aria-hidden="true" /> A supportive team
-              </span>
-            </div>
-            <a className="text-link" href="/play-cricket/">
-              Discover blind cricket <ArrowRight size={20} aria-hidden="true" />
-            </a>
           </div>
         </div>
       </section>
