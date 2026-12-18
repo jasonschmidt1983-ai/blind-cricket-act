@@ -2622,7 +2622,7 @@ html:not([data-color-mode="high"]):not([data-color-mode="negative"]):not([data-c
   background: #52683a;
 }
 .ball-explainer-scene > img,
-.ball-explainer-scene > canvas {
+.ball-explainer-scene > video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -2671,3 +2671,13 @@ html:is([data-color-mode="high"], [data-color-mode="negative"], [data-color-mode
 html:is([data-color-mode="high"], [data-color-mode="negative"], [data-color-mode="light"]) .ball-explainer .ball-sound {
   color: var(--a11y-text);
 }
+
+/* Pre-rendered frames avoid mutable Canvas source surfaces on iOS. */
+.ball-explainer-scene > video {
+  pointer-events: none;
+  opacity: 0;
+}
+.ball-explainer-scene > video.ball-clip-active {
+  opacity: 1;
+}
+.ball-explainer-trigger[aria-disabled="true"] { cursor: wait; }
