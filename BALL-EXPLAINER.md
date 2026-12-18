@@ -17,3 +17,11 @@ The approved animation is embedded in the homepage's existing “How blind crick
 - axe-core explainer scans: no reported violations in default, high, negative and light themes. No JavaScript page errors in the tested flow.
 - Browser audio playback was verified in muted headless Chromium; audible output was not independently listened to. Browser checks are local, not a live deployment; physical-phone VoiceOver/TalkBack and real-device audio/performance remain outstanding. WCAG 2.2 AA is a target, not a certification.
 - Reconciled with merged public-enquiries PR #8 on 18 December 2026. The enquiry, sponsorship and footer changes are preserved; all non-home static page markup matches the merged website except for regenerated bundle filenames. Build and browser checks were repeated. If main advances again, resolve and rebuild before merging.
+
+## Mobile follow-up (18 December 2026)
+- Jason observed animation freezes/jumps and incorrect opening direction on a physical phone.
+- Mobile/touch animation uses a 30 fps target, capped shell raster resolution and simpler washer meshes only while moving; settled frames retain full detail. Cached trigonometric projection values and removed per-pixel allocations without changing the desktop geometry.
+- Opening rotates the intact ball first, then separates the halves along the horizontal axis with opposing twists. Closing brings halves together before the seam rolls back.
+- A stable monotonic wall-clock timeline begins with audio playback when available (bounded wait of 450 ms). It no longer jumps between elapsed and media clocks when sound buffers or stalls. The error message remains visible on playback failure. Audio preload is enabled only after opening.
+- Repeated local TypeScript, 31 unit tests, 34 static page checks, responsive, keyboard, reduced-motion and axe checks passed. A phone-sized Chromium touch simulation with 4x CPU throttling recorded much lower animation callback times/gaps; this is not a physical iPhone benchmark. Simulated stalled and rejected audio both returned to the assembled ball without errors.
+- The physical iPhone retest is still required before production release.
