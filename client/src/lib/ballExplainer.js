@@ -10,7 +10,7 @@ export function mountBallExplainer(canvas, recording, update) {
  let disposed=false,playing=false,failed=false,status='',animating=false,lastPaint=-Infinity,soundStartedAt=null;
  const smallScreen=matchMedia('(max-width: 48rem), (pointer: coarse)');
  const available=Boolean(ctx&&spriteCtx);
- const initialYaw=yaw,initialRoll=Math.PI/2,motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const initialYaw=yaw,openingYaw=9*Math.PI/180,initialRoll=Math.PI/2,motion=matchMedia('(prefers-reduced-motion: reduce)');
  const clamp=x=>Math.max(0,Math.min(1,x)),ease=t=>{t=clamp(t);return t*t*(3-2*t)},mix=(a,b,t)=>a+(b-a)*t,TAU=Math.PI*2;
  function emit(){if(!disposed)update({open:desired,playing,failed,status,available});}
  function say(message){status=message;emit();}
@@ -94,7 +94,7 @@ export function mountBallExplainer(canvas, recording, update) {
   cr=Math.cos(seamRoll);sr=Math.sin(seamRoll);cyaw=Math.cos(yaw);syaw=Math.sin(yaw);
   if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
-  const scale=Math.min(w/(2.45+3.45*ease(p/.68)),h/2.55)*bounceScale,cx=w/2+bounceX*w,cy=h/2+bounceY*h,faces=[];
+  const scale=Math.min(w/2.45,h/2.55)*bounceScale,cx=w/2+bounceX*w,cy=h/2+bounceY*h,faces=[];
   if(cameraView>.001&&batter.complete&&batter.naturalWidth){
     const index=batterPose(deliveryTime),bh=h*.43,bw=bh*190/143,bx=w*.5-bw*.5,by=h*.50-bh;
     ctx.globalAlpha=cameraView;
@@ -111,6 +111,12 @@ export function mountBallExplainer(canvas, recording, update) {
     polygon(Array.from({length:28},(_,i)=>[cx+Math.cos(i/28*TAU)*rx,cyShadow+Math.sin(i/28*TAU)*ry]),'rgba(42,34,21,'+(.027+onGround*.032)+')');
   }
   const axis=project([1,0,0]),basis=project([0,1,0]);
+  // When the intact ball has turned into its opening pose, match the shell
+  // axis exactly, so changing from a sphere to halves causes no visible swivel.
+  if(cameraView<.001&&Math.abs(seamRoll)<.001&&Math.abs(yaw-openingYaw)<.001){
+    axis[0]=Math.cos(openingYaw);axis[1]=0;axis[2]=Math.sin(openingYaw);
+    basis[0]=0;basis[1]=1;basis[2]=0;
+  }
   if(p<.001){smoothShell(cx,cy,scale,axis,basis,1,yaw,true);return;}
   for(const part of parts){
    if(part.id.startsWith('shell-'))continue;
@@ -128,10 +134,14 @@ export function mountBallExplainer(canvas, recording, update) {
    ctx.fillStyle='rgb('+r+','+g+','+b+')';ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.65;
    ctx.beginPath();f.points.forEach((v,i)=>{const x=cx+v[0]*scale,y=cy-v[1]*scale;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fill();ctx.stroke();
   }
-  const shells=parts.filter(part=>part.id.startsWith('shell-')).map(part=>({part,centre:project(pose(part,p))})).sort((a,b)=>a.centre[2]-b.centre[2]);
-  for(const {part,centre} of shells){
-    const side=part.id==='shell-left'?-1:1,twist=side*3*Math.PI*ease(p/.68);
-    smoothShell(cx+centre[0]*scale,cy-centre[1]*scale,scale,axis,basis,side,twist,false);
+  // Both halves share the same fixed, nearly edge-on axis. Only their x
+  // position changes as they unscrew; neither shell is independently swivelled.
+  // Size is unchanged and separation adapts to the available canvas width.
+  const shellAxis=[Math.cos(openingYaw),0,Math.sin(openingYaw)],shellBasis=[0,1,0];
+  const gap=Math.max(0,Math.min(1.14,(w/2-4)/scale-1))*ease(p/.68);
+  for(const side of [-1,1]){
+    const twist=side*3*Math.PI*ease(p/.68);
+    smoothShell(cx+side*gap*scale,cy,scale,shellAxis,shellBasis,side,twist,false);
   }
  }
  function draw(v,rotation=initialYaw,x=0,y=0,scale=1,roll=initialRoll*(1-ease(v/.35)),view=0,floor=.89,delivery=0){
@@ -174,7 +184,7 @@ export function mountBallExplainer(canvas, recording, update) {
    stopMotion();desired=open;emit();
    if(open){loadBatter();stopSound();recording.preload='auto';say('The ball turns, then the two halves unscrew in opposite directions.');}
    else{say('The ball closes and bowls down the pitch. The standing batter crouches to strike it back to you.');playSound();}
-   if(motion.matches){draw(open?1:0);say(open?'Ball open. Four loose metal washers are illustrated.':'Ball closed. Playing the recording of a ball being bowled and hit.');return;}
+   if(motion.matches){draw(open?1:0,open?openingYaw:initialYaw);say(open?'Ball open. Four loose metal washers are illustrated.':'Ball closed. Playing the recording of a ball being bowled and hit.');return;}
    const start=p,fromYaw=yaw,fromX=bounceX,fromY=bounceY,fromSize=bounceScale,fromRoll=seamRoll,fromView=cameraView,fromFloor=ground,t0=performance.now();
    let hitAnnounced=false,deliveryStart=null;
    animating=true;lastPaint=-Infinity;
@@ -188,7 +198,7 @@ export function mountBallExplainer(canvas, recording, update) {
        // Turn the intact ball from its horizontal seam before separating. Keeping
        // the split axis horizontal during the unscrew prevents a diagonal/vertical jump.
        const k=ease(f),split=ease((f-.22)/.78),turn=ease(f/.22);
-       draw(mix(start,1,split),mix(fromYaw,initialYaw,k),mix(fromX,0,k),mix(fromY,0,k),mix(fromSize,1,k),mix(fromRoll,0,turn),mix(fromView,0,k),mix(fromFloor,.89,k));
+       draw(mix(start,1,split),mix(fromYaw,openingYaw,turn),mix(fromX,0,k),mix(fromY,0,k),mix(fromSize,1,k),mix(fromRoll,0,turn),mix(fromView,0,k),mix(fromFloor,.89,k));
        if(f<1){frame=requestAnimationFrame(step);return;}
      }else{
        // Start with the actual playback event when possible, but never switch between
@@ -200,17 +210,17 @@ export function mountBallExplainer(canvas, recording, update) {
        }
        const t=Math.min(durationSeconds,Math.max(0,(now-deliveryStart)/1000)),b=rollPose(t);
        if(t>=2.02&&!hitAnnounced){hitAnnounced=true;if(!failed)say('The bat strikes the ball back towards you.');}
-       draw(start*(1-b.close),mix(fromYaw,initialYaw,b.close)+b.rotation,b.x,b.y,b.size,mix(fromRoll,initialRoll,ease((t-.32)/.15)),b.view,b.floor,t);
+       draw(start*(1-b.close),mix(openingYaw,initialYaw,ease((t-.32)/.15))+b.rotation,b.x,b.y,b.size,mix(fromRoll,initialRoll,ease((t-.32)/.15)),b.view,b.floor,t);
        if(t<durationSeconds){frame=requestAnimationFrame(step);return;}
      }
-     frame=0;animating=false;draw(open?1:0);if(open)say('Ball open. Four loose metal washers are illustrated.');else if(!failed)say(recording.paused?'Ball closed.':'Ball closed. Recording playing.');
+     frame=0;animating=false;draw(open?1:0,open?openingYaw:initialYaw);if(open)say('Ball open. Four loose metal washers are illustrated.');else if(!failed)say(recording.paused?'Ball closed.':'Ball closed. Recording playing.');
    }
    frame=requestAnimationFrame(step);
  }
  const toggle=()=>{if(!available){toggleAudio();return;}transition(!desired);};
  function toggleAudio(){if(playing||!recording.paused){stopSound();say('Recording stopped.');}else{say('Playing the recording of a ball being bowled and hit.');playSound();}}
- function visibility(){if(document.hidden){stopMotion();stopSound();draw(desired?1:0);}}
- function motionChange(){if(motion.matches&&frame){stopMotion();draw(desired?1:0);say(desired?'Ball open. Four loose metal washers are illustrated.':'Ball closed.');}}
+ function visibility(){if(document.hidden){stopMotion();stopSound();draw(desired?1:0,desired?openingYaw:initialYaw);}}
+ function motionChange(){if(motion.matches&&frame){stopMotion();draw(desired?1:0,desired?openingYaw:initialYaw);say(desired?'Ball open. Four loose metal washers are illustrated.':'Ball closed.');}}
  document.addEventListener('visibilitychange',visibility);
  motion.addEventListener('change',motionChange);
  const observer=new ResizeObserver(paint);observer.observe(c);

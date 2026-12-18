@@ -25,3 +25,8 @@ The approved animation is embedded in the homepage's existing “How blind crick
 - A stable monotonic wall-clock timeline begins with audio playback when available (bounded wait of 450 ms). It no longer jumps between elapsed and media clocks when sound buffers or stalls. The error message remains visible on playback failure. Audio preload is enabled only after opening.
 - Repeated local TypeScript, 31 unit tests, 34 static page checks, responsive, keyboard, reduced-motion and axe checks passed. A phone-sized Chromium touch simulation with 4x CPU throttling recorded much lower animation callback times/gaps; this is not a physical iPhone benchmark. Simulated stalled and rejected audio both returned to the assembled ball without errors.
 - The physical iPhone retest is still required before production release.
+
+## Clean opening follow-up (18 December 2026)
+- Jason reported that the left half appeared to turn and face away as it separated. The split now uses one fixed, level axis for both shells; the shell centres move horizontally and neither shell swivels independently. A small fixed viewing angle shows the open edge without rotating either part during separation.
+- Both halves retain the intact sphere's radius, with horizontal spacing fitted to the canvas. The intact ball still turns before separating and the halves close along the same axis before returning to the bowling motion.
+- The mobile performance and stable audio timing changes remain intact. Frame-by-frame inspection at 390 CSS pixels showed a level, constant-diameter opening. TypeScript, 31 unit tests, 34 static-page checks, responsive, keyboard, reduced-motion, axe and audio stall/failure checks passed. Physical iPhone visual approval still required.
