@@ -10,6 +10,9 @@ export default function BallExplainer() {
   const [phase, setPhase] = useState<Phase>("closed");
   const phaseRef = useRef<Phase>("closed");
   const [visibleClip, setVisibleClip] = useState<Clip | null>(null);
+  const [endFrameShown, setEndFrameShown] = useState(false);
+  const closedPoster = useRef<HTMLImageElement>(null);
+  const openPoster = useRef<HTMLImageElement>(null);
   const [playing, setPlaying] = useState(false);
   const [status, setStatus] = useState("");
   const [failed, setFailed] = useState(false);
@@ -44,8 +47,9 @@ export default function BallExplainer() {
     changePhase(settled(clip));
     activeVideoFor(clip)?.pause();
     setVisibleClip(null);
+    setEndFrameShown(false);
     if (clip === "closing") setPlaying(false);
-    setStatus(message ?? (clip === "opening" ? "Ball open. Four loose metal washers are illustrated." : "Ball closed."));
+    setStatus(message ?? (clip === "opening" ? "Ball open. Loose steel ball bearings are illustrated." : "Ball closed."));
     setFailed(Boolean(message));
   }
 
@@ -80,9 +84,10 @@ export default function BallExplainer() {
     const clip = phaseRef.current === "closed" ? "opening" : "closing";
     stopAudio();
     setFailed(false);
+    setEndFrameShown(false);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       changePhase(settled(clip));
-      setStatus(clip === "opening" ? "Ball open. Four loose metal washers are illustrated." : "Ball closed.");
+      setStatus(clip === "opening" ? "Ball open. Loose steel ball bearings are illustrated." : "Ball closed.");
       if (clip === "closing") playAudio();
       return;
     }
@@ -111,6 +116,17 @@ export default function BallExplainer() {
     setVisibleClip(clip);
     if (clip === "closing") setPlaying(!bowlVideo.current?.muted);
     armWatchdog(clip);
+  }
+
+  // Both endpoint images stay mounted and decoded. Reveal the destination
+  // during the encoded final-frame hold, before iOS tears down an ended video.
+  // If timing events are delayed, finish() still reveals the same ready image.
+  function revealEndFrame(clip: Clip) {
+    if (phaseRef.current !== clip) return;
+    const video = activeVideoFor(clip);
+    const poster = clip === "opening" ? openPoster.current : closedPoster.current;
+    if (!video || !Number.isFinite(video.duration) || !poster?.complete || !poster.naturalWidth) return;
+    if (video.currentTime >= video.duration - 0.4) setEndFrameShown(true);
   }
 
   function toggleAudio() {
@@ -153,7 +169,7 @@ export default function BallExplainer() {
   }, []);
 
   const busy = isMoving(phase);
-  const posterOpen = phase === "open" || phase === "closing";
+  const posterOpen = phase === "open" || (phase === "closing" && !endFrameShown) || (phase === "opening" && endFrameShown);
   const action = phase === "closed" ? "Open the ball" : phase === "open" ? "Close and bowl the ball" : phase === "opening" ? "Opening the ball…" : "Closing and bowling…";
 
   return (
@@ -161,19 +177,20 @@ export default function BallExplainer() {
       <button type="button" className="ball-explainer-trigger"
         aria-describedby="ball-explainer-description" aria-disabled={busy} onClick={toggle}>
         <span className="ball-explainer-scene" aria-hidden="true">
-          <img src={posterOpen ? "/images/ball/open.webp" : "/images/ball/closed.webp"} alt="Illustrative blind cricket ball on a cricket pitch" width={960} height={540} decoding="async" />
-          <video ref={openVideo} className={visibleClip === "opening" ? "ball-clip-active" : "ball-clip"} src="/images/ball/open.mp4" preload="metadata" playsInline muted disablePictureInPicture
+          <img ref={closedPoster} className={!posterOpen ? "ball-poster-active" : "ball-poster"} src="/images/ball/closed.webp" alt="Illustrative closed blind cricket ball on a cricket pitch" width={960} height={540} decoding="sync" />
+          <img ref={openPoster} className={posterOpen ? "ball-poster-active" : "ball-poster"} src="/images/ball/open-bearings.webp" alt="Illustrative open blind cricket ball with four bearings" width={960} height={540} decoding="sync" />
+          <video ref={openVideo} className={visibleClip === "opening" && !endFrameShown ? "ball-clip-active" : "ball-clip"} src="/images/ball/open.mp4?v=bearings-smooth" preload="metadata" playsInline muted disablePictureInPicture
             onPlaying={() => videoPlaying("opening")} onWaiting={() => { if (phaseRef.current === "opening") armWatchdog("opening"); }}
-            onEnded={() => finish("opening")} onError={() => finish("opening", "The opening animation could not play. Hear the ball is still available.")}/>
-          <video ref={bowlVideo} className={visibleClip === "closing" ? "ball-clip-active" : "ball-clip"} src="/images/ball/bowl.mp4" preload="metadata" playsInline disablePictureInPicture
+            onTimeUpdate={() => revealEndFrame("opening")} onEnded={() => finish("opening")} onError={() => finish("opening", "The opening animation could not play. Hear the ball is still available.")}/>
+          <video ref={bowlVideo} className={visibleClip === "closing" && !endFrameShown ? "ball-clip-active" : "ball-clip"} src="/images/ball/bowl.mp4?v=bearings-smooth" preload="metadata" playsInline disablePictureInPicture
             onPlaying={() => videoPlaying("closing")} onWaiting={() => { if (phaseRef.current === "closing") armWatchdog("closing"); }}
-            onEnded={() => finish("closing")} onError={() => finish("closing", "The bowling animation could not play. Hear the ball is still available.")}/>
+            onTimeUpdate={() => revealEndFrame("closing")} onEnded={() => finish("closing")} onError={() => finish("closing", "The bowling animation could not play. Hear the ball is still available.")}/>
         </span>
         <span className="ball-explainer-action">{action}</span>
       </button>
       <p id="ball-explainer-description">
-        Loose metal pieces inside the white plastic ball create a rattle as it moves.
-        The animation illustrates how the ball works; our batter hits it back.
+        Loose metal pieces, such as ball bearings, inside the white plastic ball create a rattle as it moves.
+        The animation shows illustrative ball bearings, not their exact number or size; our batter hits it back.
       </p>
       <button type="button" className="ball-sound" aria-describedby="ball-sound-description" onClick={toggleAudio}>
         {playing ? <Square size={19} aria-hidden="true" /> : <Radio size={21} aria-hidden="true" />}

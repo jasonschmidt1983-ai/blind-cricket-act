@@ -3,6 +3,7 @@ Chromium and FFmpeg; it is not used in the website build or by visitors."""
 from pathlib import Path
 import base64
 import os
+import shutil
 import subprocess
 import tempfile
 from playwright.sync_api import sync_playwright
@@ -53,8 +54,13 @@ with tempfile.TemporaryDirectory() as folder, sync_playwright() as pw:
             page.evaluate("([phase,t])=>window.renderFrame(phase,t)",[phase,min(i/FPS,duration)])
             page.locator("#c").screenshot(path=str(clip/f"{i:04d}.png"),animations="disabled")
         if phase=="open":
-            for idx,name in ((0,"closed.webp"),(count-1,"open.webp")):
+            for idx,name in ((0,"closed.webp"),(count-1,"open-bearings.webp")):
                 subprocess.run(["ffmpeg","-y","-loglevel","error","-i",str(clip/f"{idx:04d}.png"),"-quality","92",str(ASSETS/name)],check=True)
+        # Hold the exact final frame for half a second for a clean native-video handoff.
+        hold = FPS // 2
+        for i in range(count, count + hold):
+            shutil.copyfile(clip/f"{count-1:04d}.png", clip/f"{i:04d}.png")
+        count += hold
         cmd=["ffmpeg","-y","-loglevel","error","-framerate",str(FPS),"-i",str(clip/"%04d.png")]
         if phase=="bowl":
             cmd+=["-i",str(AUDIO),"-c:a","aac","-b:a","128k","-af","apad=pad_dur=0.1"]

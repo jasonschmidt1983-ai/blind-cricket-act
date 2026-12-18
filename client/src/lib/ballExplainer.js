@@ -15,24 +15,12 @@ export function mountBallExplainer(canvas, recording, update) {
  function emit(){if(!disposed)update({open:desired,playing,failed,status,available});}
  function say(message){status=message;emit();}
  function loadBatter(){if(!batter.getAttribute('src'))batter.src='/images/ball/batter.webp';}
- const parts=[],add=(id,rest,offset,start,end,mesh)=>parts.push({id,rest:Object.freeze(rest),offset,start,end,mesh});
- const quad=(mesh,a,b,c,d,mat)=>mesh.push({v:[a,b,c,d],mat});
- function washer(n=24){
-  const mesh=[],ro=.20,ri=.085,h=.035;
-  const pt=(r,i,y)=>[r*Math.cos(i/n*TAU),y,r*Math.sin(i/n*TAU)];
-  for(let i=0;i<n;i++){
-   for(const y of [-h,h])quad(mesh,pt(ro,i,y),pt(ri,i,y),pt(ri,i+1,y),pt(ro,i+1,y),'metal');
-   for(const r of [ri,ro])quad(mesh,pt(r,i,-h),pt(r,i,h),pt(r,i+1,h),pt(r,i+1,-h),'edge');
-  }
-  return mesh;
- }
- add('shell-left',[0,0,0],[-1.65,0,0],0,.68,[]);
- add('shell-right',[0,0,0],[1.65,0,0],0,.68,[]);
- const wm=washer(),lightWm=washer(12);
- add('washer-a',[-.32,.28,0],[-.27,.42,.1],.43,1,wm);
- add('washer-b',[.27,.20,-.16],[.28,.30,-.12],.43,1,wm);
- add('washer-c',[-.23,-.22,.23],[-.28,-.30,.12],.43,1,wm);
- add('washer-d',[.29,-.27,.03],[.22,-.34,.16],.43,1,wm);
+ // Four spheres are illustrative only; the exact count and size are unverified.
+ const parts=[],add=(rest,offset,start,end)=>parts.push({rest:Object.freeze(rest),offset,start,end});
+ add([-.32,.28,0],[-.27,.42,.1],.43,1);
+ add([.27,.20,-.16],[.28,.30,-.12],.43,1);
+ add([-.23,-.22,.23],[-.28,-.30,.12],.43,1);
+ add([.29,-.27,.03],[.22,-.34,.16],.43,1);
  function pose(part,v){
   if(v===0)return part.rest.slice();
   const t=ease((v-part.start)/(part.end-part.start));
@@ -94,7 +82,7 @@ export function mountBallExplainer(canvas, recording, update) {
   cr=Math.cos(seamRoll);sr=Math.sin(seamRoll);cyaw=Math.cos(yaw);syaw=Math.sin(yaw);
   if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
-  const scale=Math.min(w/2.45,h/2.55)*bounceScale,cx=w/2+bounceX*w,cy=h/2+bounceY*h,faces=[];
+  const scale=Math.min(w/2.45,h/2.55)*bounceScale,cx=w/2+bounceX*w,cy=h/2+bounceY*h;
   if(cameraView>.001&&batter.complete&&batter.naturalWidth){
     const index=batterPose(deliveryTime),bh=h*.43,bw=bh*190/143,bx=w*.5-bw*.5,by=h*.50-bh;
     ctx.globalAlpha=cameraView;
@@ -118,21 +106,24 @@ export function mountBallExplainer(canvas, recording, update) {
     basis[0]=0;basis[1]=1;basis[2]=0;
   }
   if(p<.001){smoothShell(cx,cy,scale,axis,basis,1,yaw,true);return;}
-  for(const part of parts){
-   if(part.id.startsWith('shell-'))continue;
-   const t=pose(part,p);
-   for(const face of (animating&&smallScreen.matches?lightWm:part.mesh)){
-    const points=face.v.map(v=>project(v.map((x,i)=>x+t[i])));
-    const u=points[1].map((x,i)=>x-points[0][i]),v=points[2].map((x,i)=>x-points[0][i]);
-    const n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],len=Math.hypot(...n)||1,side=n[2]>=0?1:-1,light=Math.max(0,side*(.28*n[0]+.43*n[1]+.85*n[2])/len);
-    faces.push({points,z:points.reduce((s,v)=>s+v[2],0)/points.length,mat:face.mat,light});
-   }
-  }
-  faces.sort((a,b)=>a.z-b.z);
-  for(const f of faces){
-   const base={metal:96,edge:69}[f.mat],span={metal:153,edge:155}[f.mat],r=Math.round(base+span*f.light),g=Math.min(255,r+2),b=Math.min(255,r+5);
-   ctx.fillStyle='rgb('+r+','+g+','+b+')';ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.65;
-   ctx.beginPath();f.points.forEach((v,i)=>{const x=cx+v[0]*scale,y=cy-v[1]*scale;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fill();ctx.stroke();
+  // Polished steel spheres, with reflected highlights and a dark rim.
+  // Sort by depth, then draw before the opaque plastic shells.
+  const centres=parts.map(part=>project(pose(part,p))).sort((a,b)=>a[2]-b[2]);
+  for(const v of centres){
+    const x=cx+v[0]*scale,y=cy-v[1]*scale,r=.145*scale;
+    const gradient=ctx.createRadialGradient(x-r*.35,y-r*.40,r*.05,x,y,r);
+    gradient.addColorStop(0,'#ffffff');
+    gradient.addColorStop(.15,'#f2f5f6');
+    gradient.addColorStop(.39,'#b5c0c6');
+    gradient.addColorStop(.62,'#64727b');
+    gradient.addColorStop(.79,'#a6afb2');
+    gradient.addColorStop(.91,'#5c6367');
+    gradient.addColorStop(1,'#353c40');
+    ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fillStyle=gradient;ctx.fill();
+    ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.clip();
+    const reflection=ctx.createRadialGradient(x+r*.36,y+r*.51,0,x+r*.36,y+r*.51,r*.45);
+    reflection.addColorStop(0,'rgba(215,226,232,.65)');reflection.addColorStop(1,'rgba(215,226,232,0)');
+    ctx.fillStyle=reflection;ctx.fillRect(x-r,y-r,2*r,2*r);ctx.restore();
   }
   // Both halves share the same fixed, nearly edge-on axis. Only their x
   // position changes as they unscrew; neither shell is independently swivelled.
@@ -184,7 +175,7 @@ export function mountBallExplainer(canvas, recording, update) {
    stopMotion();desired=open;emit();
    if(open){loadBatter();stopSound();recording.preload='auto';say('The ball turns, then the two halves unscrew in opposite directions.');}
    else{say('The ball closes and bowls down the pitch. The standing batter crouches to strike it back to you.');playSound();}
-   if(motion.matches){draw(open?1:0,open?openingYaw:initialYaw);say(open?'Ball open. Four loose metal washers are illustrated.':'Ball closed. Playing the recording of a ball being bowled and hit.');return;}
+   if(motion.matches){draw(open?1:0,open?openingYaw:initialYaw);say(open?'Ball open. Loose steel ball bearings are illustrated.':'Ball closed. Playing the recording of a ball being bowled and hit.');return;}
    const start=p,fromYaw=yaw,fromX=bounceX,fromY=bounceY,fromSize=bounceScale,fromRoll=seamRoll,fromView=cameraView,fromFloor=ground,t0=performance.now();
    let hitAnnounced=false,deliveryStart=null;
    animating=true;lastPaint=-Infinity;
@@ -213,14 +204,14 @@ export function mountBallExplainer(canvas, recording, update) {
        draw(start*(1-b.close),mix(openingYaw,initialYaw,ease((t-.32)/.15))+b.rotation,b.x,b.y,b.size,mix(fromRoll,initialRoll,ease((t-.32)/.15)),b.view,b.floor,t);
        if(t<durationSeconds){frame=requestAnimationFrame(step);return;}
      }
-     frame=0;animating=false;draw(open?1:0,open?openingYaw:initialYaw);if(open)say('Ball open. Four loose metal washers are illustrated.');else if(!failed)say(recording.paused?'Ball closed.':'Ball closed. Recording playing.');
+     frame=0;animating=false;draw(open?1:0,open?openingYaw:initialYaw);if(open)say('Ball open. Loose steel ball bearings are illustrated.');else if(!failed)say(recording.paused?'Ball closed.':'Ball closed. Recording playing.');
    }
    frame=requestAnimationFrame(step);
  }
  const toggle=()=>{if(!available){toggleAudio();return;}transition(!desired);};
  function toggleAudio(){if(playing||!recording.paused){stopSound();say('Recording stopped.');}else{say('Playing the recording of a ball being bowled and hit.');playSound();}}
  function visibility(){if(document.hidden){stopMotion();stopSound();draw(desired?1:0,desired?openingYaw:initialYaw);}}
- function motionChange(){if(motion.matches&&frame){stopMotion();draw(desired?1:0,desired?openingYaw:initialYaw);say(desired?'Ball open. Four loose metal washers are illustrated.':'Ball closed.');}}
+ function motionChange(){if(motion.matches&&frame){stopMotion();draw(desired?1:0,desired?openingYaw:initialYaw);say(desired?'Ball open. Loose steel ball bearings are illustrated.':'Ball closed.');}}
  document.addEventListener('visibilitychange',visibility);
  motion.addEventListener('change',motionChange);
  const observer=new ResizeObserver(paint);observer.observe(c);
