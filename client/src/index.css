@@ -2672,6 +2672,13 @@ html:is([data-color-mode="high"], [data-color-mode="negative"], [data-color-mode
   color: var(--a11y-text);
 }
 
+/* Keep both endpoint images in the DOM, avoiding a source swap at video end. */
+.ball-explainer-scene > img.ball-poster {
+  opacity: 0;
+}
+.ball-explainer-scene > img.ball-poster-active {
+  opacity: 1;
+}
 /* Pre-rendered frames avoid mutable Canvas source surfaces on iOS. */
 .ball-explainer-scene > video {
   pointer-events: none;
