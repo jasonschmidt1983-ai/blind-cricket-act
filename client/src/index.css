@@ -2587,3 +2587,87 @@ html:not([data-color-mode="high"]):not([data-color-mode="negative"]):not([data-c
   .welcome-links { column-gap: 1rem; }
   .welcome-links svg { display: none; }
 }
+
+/* Audible-ball explainer: a single focal visual with a separately accessible recording. */
+#explore-the-ball {
+  scroll-margin-top: 7rem;
+}
+.ball-explainer {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  align-content: center;
+  justify-items: start;
+}
+.ball-explainer-trigger {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: 0;
+  border: 2px solid var(--navy);
+  border-radius: 9px;
+  overflow: hidden;
+  color: #fff;
+  background: #002855;
+  text-align: center;
+  cursor: pointer;
+}
+.ball-explainer-scene {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 160px;
+  overflow: hidden;
+  background: #52683a;
+}
+.ball-explainer-scene > img,
+.ball-explainer-scene > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: fill;
+}
+.ball-explainer-action {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 16px;
+  min-height: 48px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.ball-explainer-trigger:hover .ball-explainer-action {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.ball-explainer-trigger:focus-visible,
+.ball-explainer .ball-sound:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 4px;
+}
+.ball-explainer p:not(.sr-only) {
+  margin: 0;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+.ball-explainer .ball-sound {
+  color: var(--navy);
+  min-width: min(100%, 10.5rem);
+  max-width: 100%;
+}
+.ball-explainer-trigger:disabled { cursor: default; }
+html:is([data-color-mode="high"], [data-color-mode="negative"], [data-color-mode="light"]) .ball-explainer-trigger {
+  background: var(--a11y-surface);
+  color: var(--a11y-text);
+  border-color: var(--a11y-border);
+}
+html:is([data-color-mode="high"], [data-color-mode="negative"], [data-color-mode="light"]) .ball-explainer :is(.ball-explainer-trigger, .ball-sound):focus-visible {
+  outline-color: var(--a11y-text);
+}
+html:is([data-color-mode="high"], [data-color-mode="negative"], [data-color-mode="light"]) .ball-explainer .ball-sound {
+  color: var(--a11y-text);
+}
