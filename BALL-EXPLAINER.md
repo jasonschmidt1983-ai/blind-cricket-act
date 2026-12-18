@@ -11,9 +11,9 @@ The approved animation is embedded in the homepage's existing “How blind crick
 - Motion and sound start only on activation. Reduced motion replaces movement with static states; audio is independently stoppable. Animation/audio stop when a tab is hidden; no loop.
 
 ## Review and testing
-- TypeScript, 30 existing unit tests, production static build, and 34 generated-page checks passed.
+- TypeScript, 31 existing unit tests, production static build, and 34 generated-page checks passed.
 - Chromium: homepage order, hero anchor, canvas, keyboard open, closing started real audio, return to rest, audio stop and reduced motion.
 - No horizontal overflow at 320, 390, 768 and 1280 CSS px; 44px control targets; 200% website text-size checks in three alternate contrast themes.
 - axe-core explainer scans: no reported violations in default, high, negative and light themes. No JavaScript page errors in the tested flow.
 - Browser audio playback was verified in muted headless Chromium; audible output was not independently listened to. Browser checks are local, not a live deployment; physical-phone VoiceOver/TalkBack and real-device audio/performance remain outstanding. WCAG 2.2 AA is a target, not a certification.
-- This branch is independent from public-enquiries PR #8. If main advances, rebase/resolve and regenerate the static pages, then repeat tests before review.
+- Reconciled with merged public-enquiries PR #8 on 18 December 2026. The enquiry, sponsorship and footer changes are preserved; all non-home static page markup matches the merged website except for regenerated bundle filenames. Build and browser checks were repeated. If main advances again, resolve and rebuild before merging.

@@ -1945,7 +1945,7 @@ article.story-card {
     gap: 10px 26px;
   }
   .footer-links-row .brand {
-    align-self: flex-end;
+    align-self: center;
   }
   .footer-bottom {
     align-items: flex-start;
@@ -2539,6 +2539,53 @@ html:not([data-color-mode="high"]):not([data-color-mode="negative"]):not([data-c
   background: var(--navy);
   padding: 6px 12px;
   font-size: 0.8125rem;
+}
+
+/* Contact uses the club photograph at its original ratio. */
+.contact-lead { border-bottom: 6px solid var(--a11y-accent); }
+.contact-lead > .container { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3rem; }
+.contact-lead .page-hero-image, .contact-lead .page-hero-image img {
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  align-self: center;
+}
+.contact-lead .breadcrumbs { margin-bottom: 1rem; }
+.contact-lead .breadcrumbs a, .contact-guidance a, .club-email .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  gap: .5rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.club-email { overflow-wrap: anywhere; line-height: 1.55; }
+.club-email h1 { font-size: clamp(2.5rem, 4.6vw, 4.25rem); margin-bottom: 1rem; }
+.club-email blockquote {
+  margin: 1rem 0;
+  padding: .25rem 0 .25rem 1rem;
+  border-left: .3rem solid var(--a11y-accent);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.club-address { font-weight: 700; font-size: 1.2rem; margin-top: 1.25rem; }
+.club-email .journey-actions { margin-top: .75rem; gap: .5rem 1.25rem; }
+.club-email .text-link { font-size: 1rem; border-bottom: none; }
+.email-privacy, .club-email [role=status]:not(:empty) { margin-top: 1rem; }
+.contact-guidance .resource-links { margin-top: 0; padding-top: 0; border: none; }
+.contact-guidance .section-list { gap: 0; }
+.contact-guidance .prose > a { margin-top: 1rem; }
+@media(max-width: 62rem) {
+  .contact-lead > .container { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .contact-lead .page-hero-content { padding-block: 1rem 1.5rem; }
+  .contact-lead .page-hero-image { margin-inline: auto; }
+  .contact-guidance { grid-template-columns: minmax(0,1fr); gap: 2rem; }
+}
+@media(max-width: 48rem) {
+  .club-email .journey-actions { align-items: flex-start; flex-direction: column; }
+  .welcome-links { column-gap: 1rem; }
+  .welcome-links svg { display: none; }
 }
 
 /* Audible-ball explainer: a single focal visual with a separately accessible recording. */
