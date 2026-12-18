@@ -1,69 +1,189 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Radio, Square } from "lucide-react";
-import {
-  mountBallExplainer,
-  type BallExplainerController,
-  type BallExplainerState,
-} from "../lib/ballExplainer";
 
-const initial: BallExplainerState = {
-  open: false,
-  playing: false,
-  failed: false,
-  status: "",
-  available: true,
-};
+type Phase = "closed" | "opening" | "open" | "closing";
+type Clip = "opening" | "closing";
+const settled = (phase: Phase): Phase => phase === "opening" ? "open" : phase === "closing" ? "closed" : phase;
+const isMoving = (phase: Phase): phase is Clip => phase === "opening" || phase === "closing";
 
 export default function BallExplainer() {
-  const canvas = useRef<HTMLCanvasElement>(null);
+  const [phase, setPhase] = useState<Phase>("closed");
+  const phaseRef = useRef<Phase>("closed");
+  const [visibleClip, setVisibleClip] = useState<Clip | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [status, setStatus] = useState("");
+  const [failed, setFailed] = useState(false);
+  const openVideo = useRef<HTMLVideoElement>(null);
+  const bowlVideo = useRef<HTMLVideoElement>(null);
   const audio = useRef<HTMLAudioElement>(null);
-  const controller = useRef<BallExplainerController | null>(null);
-  const [state, setState] = useState(initial);
+  const playbackId = useRef(0);
+  const watchdog = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const audioId = useRef(0);
+
+  function clearWatchdog() {
+    if (watchdog.current !== null) clearTimeout(watchdog.current);
+    watchdog.current = null;
+  }
+
+  function changePhase(next: Phase) {
+    phaseRef.current = next;
+    setPhase(next);
+  }
+
+  function stopAudio() {
+    audioId.current++;
+    audio.current?.pause();
+    if (audio.current) audio.current.currentTime = 0;
+    setPlaying(false);
+  }
+
+  function finish(clip: Clip, message?: string) {
+    if (phaseRef.current !== clip) return;
+    playbackId.current++;
+    clearWatchdog();
+    changePhase(settled(clip));
+    activeVideoFor(clip)?.pause();
+    setVisibleClip(null);
+    if (clip === "closing") setPlaying(false);
+    setStatus(message ?? (clip === "opening" ? "Ball open. Four loose metal washers are illustrated." : "Ball closed."));
+    setFailed(Boolean(message));
+  }
+
+  function activeVideoFor(clip: Clip) {
+    return clip === "opening" ? openVideo.current : bowlVideo.current;
+  }
+
+  function armWatchdog(clip: Clip) {
+    clearWatchdog();
+    watchdog.current = setTimeout(() => {
+      finish(clip, "The animation could not finish loading. The ball is shown in its final position. Hear the ball is still available.");
+    }, 7000);
+  }
+
+  function playAudio() {
+    if (!audio.current) return;
+    const id = ++audioId.current;
+    audio.current.currentTime = 0;
+    setFailed(false);
+    setPlaying(true);
+    setStatus("Playing the recording of a ball being bowled and hit.");
+    audio.current.play().catch(() => {
+      if (audioId.current !== id) return;
+      setPlaying(false);
+      setFailed(true);
+      setStatus("Sound could not be played. Try Hear the ball again.");
+    });
+  }
+
+  function toggle() {
+    if (isMoving(phaseRef.current)) return;
+    const clip = phaseRef.current === "closed" ? "opening" : "closing";
+    stopAudio();
+    setFailed(false);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      changePhase(settled(clip));
+      setStatus(clip === "opening" ? "Ball open. Four loose metal washers are illustrated." : "Ball closed.");
+      if (clip === "closing") playAudio();
+      return;
+    }
+    const video = activeVideoFor(clip);
+    changePhase(clip);
+    setVisibleClip(null);
+    setStatus(clip === "opening" ? "The ball turns and separates into two halves." : "The ball closes and bowls down the pitch. The batter hits it back.");
+    if (!video) {
+      finish(clip, "The animation is unavailable. Hear the ball is still available.");
+      return;
+    }
+    const id = ++playbackId.current;
+    video.currentTime = 0;
+    video.muted = clip === "opening";
+    armWatchdog(clip);
+    // Start directly from the user gesture, including on iOS. Do not use a
+    // JavaScript timer or a second audio clock to control the native video.
+    video.play().catch(() => {
+      if (playbackId.current !== id || phaseRef.current !== clip) return;
+      finish(clip, "The animation could not play. Hear the ball is still available.");
+    });
+  }
+
+  function videoPlaying(clip: Clip) {
+    if (phaseRef.current !== clip) return;
+    setVisibleClip(clip);
+    if (clip === "closing") setPlaying(!bowlVideo.current?.muted);
+    armWatchdog(clip);
+  }
+
+  function toggleAudio() {
+    if (phaseRef.current === "closing" && bowlVideo.current) {
+      const video = bowlVideo.current;
+      video.muted = !video.muted;
+      setPlaying(!video.muted);
+      setStatus(video.muted ? "Recording muted." : "Recording playing.");
+      return;
+    }
+    if (audio.current && !audio.current.paused) {
+      stopAudio();
+      setStatus("Recording stopped.");
+    } else {
+      playAudio();
+    }
+  }
+
   useEffect(() => {
-    if (!canvas.current || !audio.current) return;
-    const instance = mountBallExplainer(canvas.current, audio.current, setState);
-    controller.current = instance;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const stopWhenHidden = () => {
+      if (!document.hidden) return;
+      const current = phaseRef.current;
+      if (isMoving(current)) finish(current);
+      stopAudio();
+    };
+    const onMotionChange = () => {
+      const current = phaseRef.current;
+      if (motion.matches && isMoving(current)) finish(current);
+    };
+    document.addEventListener("visibilitychange", stopWhenHidden);
+    motion.addEventListener("change", onMotionChange);
     return () => {
-      controller.current = null;
-      instance.dispose();
+      playbackId.current++;
+      audioId.current++;
+      clearWatchdog();
+      document.removeEventListener("visibilitychange", stopWhenHidden);
+      motion.removeEventListener("change", onMotionChange);
     };
   }, []);
 
+  const busy = isMoving(phase);
+  const posterOpen = phase === "open" || phase === "closing";
+  const action = phase === "closed" ? "Open the ball" : phase === "open" ? "Close and bowl the ball" : phase === "opening" ? "Opening the ball…" : "Closing and bowling…";
+
   return (
     <div className="ball-explainer">
-      <button
-        type="button"
-        className="ball-explainer-trigger"
-        aria-describedby="ball-explainer-description"
-        onClick={() => controller.current?.toggle()}
-        disabled={!state.available}
-      >
+      <button type="button" className="ball-explainer-trigger"
+        aria-describedby="ball-explainer-description" aria-disabled={busy} onClick={toggle}>
         <span className="ball-explainer-scene" aria-hidden="true">
-          <img src="/images/ball/pitch.webp" alt="Illustrative cricket pitch viewed from the bowler’s end" loading="lazy" decoding="async" width={1200} height={600} />
-          <canvas ref={canvas} aria-hidden="true" />
+          <img src={posterOpen ? "/images/ball/open.webp" : "/images/ball/closed.webp"} alt="Illustrative blind cricket ball on a cricket pitch" width={960} height={540} decoding="async" />
+          <video ref={openVideo} className={visibleClip === "opening" ? "ball-clip-active" : "ball-clip"} src="/images/ball/open.mp4" preload="metadata" playsInline muted disablePictureInPicture
+            onPlaying={() => videoPlaying("opening")} onWaiting={() => { if (phaseRef.current === "opening") armWatchdog("opening"); }}
+            onEnded={() => finish("opening")} onError={() => finish("opening", "The opening animation could not play. Hear the ball is still available.")}/>
+          <video ref={bowlVideo} className={visibleClip === "closing" ? "ball-clip-active" : "ball-clip"} src="/images/ball/bowl.mp4" preload="metadata" playsInline disablePictureInPicture
+            onPlaying={() => videoPlaying("closing")} onWaiting={() => { if (phaseRef.current === "closing") armWatchdog("closing"); }}
+            onEnded={() => finish("closing")} onError={() => finish("closing", "The bowling animation could not play. Hear the ball is still available.")}/>
         </span>
-        <span className="ball-explainer-action">
-          {!state.available ? "Animation unavailable" : state.open ? "Close and bowl the ball" : "Open the ball"}
-        </span>
+        <span className="ball-explainer-action">{action}</span>
       </button>
       <p id="ball-explainer-description">
         Loose metal pieces inside the white plastic ball create a rattle as it moves.
         The animation illustrates how the ball works; our batter hits it back.
       </p>
-      <button
-        type="button"
-        className="ball-sound"
-        aria-describedby="ball-sound-description"
-        onClick={() => controller.current?.toggleAudio()}
-      >
-        {state.playing ? <Square size={19} aria-hidden="true" /> : <Radio size={21} aria-hidden="true" />}
-        {state.playing ? "Stop sound" : "Hear the ball"}
+      <button type="button" className="ball-sound" aria-describedby="ball-sound-description" onClick={toggleAudio}>
+        {playing ? <Square size={19} aria-hidden="true" /> : <Radio size={21} aria-hidden="true" />}
+        {playing ? "Stop sound" : "Hear the ball"}
       </button>
-      <span id="ball-sound-description" className="sr-only">
-        A recording of a blind cricket ball being bowled and hit at training.
-      </span>
-      <audio ref={audio} src="/audio/blind-cricket-ball.mp3" preload="none" />
-      <p className={state.failed ? "sound-error" : "sr-only"} role="status" aria-live="polite">{state.status}</p>
+      <span id="ball-sound-description" className="sr-only">A recording of a blind cricket ball being bowled and hit at training.</span>
+      <audio ref={audio} src="/audio/blind-cricket-ball.mp3" preload="none"
+        onPlaying={() => setPlaying(true)} onEnded={() => setPlaying(false)}
+        onPause={() => { if (phaseRef.current !== "closing") setPlaying(false); }} />
+      <p className={failed ? "sound-error" : "sr-only"} role="status" aria-live="polite">{status}</p>
       <noscript>
         <p>JavaScript is needed for the animation. You can still hear the ball.</p>
         <audio controls aria-label="Hear the ball recording" src="/audio/blind-cricket-ball.mp3" preload="none" />
