@@ -35,8 +35,7 @@ this repo, and the brain gets corrected with a log entry.
   Content lives in `shared/siteData.ts`.
 - Accessibility target: WCAG 2.2 AA. Target, not certified. Never claim
   certification.
-- The only form is the accessible `/contact` form, sent via Web3Forms
-  to BlindCricketACT@gmail.com.
+- The contact page opens a draft addressed to BlindCricketACT@gmail.com.
 - No phone number is listed on the site (removed 2026-12-04 at Jason's
   request). Do not add one back.
 - Squad name spellings: Mathew Kent, Sherrie Harris, Courtney Webeck.
@@ -139,3 +138,21 @@ proposals for Jason to approve, not as decisions already made.
 Verify the result by reading it back, report only the confirmed state,
 then log it in the brain with `brain-log`: update
 `context/projects.md`, add a dated `log/` entry, refresh `HOME.md`.
+
+## Public interface review before every change
+
+Review each design and code change against the current ui-ux-pro-max-skill
+repository. Read context/design.md, context/accessibility.md and
+context/blind-cricket-act.md. Use UI UX Pro Max and Unslop alongside the
+accessibility guidance. Review the actual rendered experience.
+
+- Compare desktop and mobile screenshots. Check photography, crop, hierarchy,
+  spacing, readability and club colours. Keep controls clear of the content.
+- Check the same task by ear and keyboard. Cover focus order and return,
+  labelled actions, status messages, meaningful image descriptions and sound
+  alternatives. Test reduced motion, colour modes, 200% zoom and 320px reflow.
+- Run the automated tests, page checks and accessibility scans. Record
+  findings, fixes and remaining manual checks with preview links before
+  requesting a push. A clean scan alone cannot establish WCAG conformance.
+- Keep the website email-only for enquiries. Never re-enable the old
+  Web3Forms integration or send test messages to personal accounts.

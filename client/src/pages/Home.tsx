@@ -168,6 +168,9 @@ export default function Home() {
             <strong>A game for you. A community for everyone.</strong>
           </span>
           <div className="welcome-links">
+            <a href="/support/sponsor/">
+              Sponsor the club <ArrowRight size={18} aria-hidden="true" />
+            </a>
             <a href="/support/volunteer/">
               Volunteer <ArrowRight size={18} aria-hidden="true" />
             </a>

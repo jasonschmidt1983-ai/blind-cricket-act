@@ -1,3 +1,4 @@
+import { ClubEmail } from "../components/ClubEmail";
 import React, { useState, type KeyboardEvent } from "react";
 import { ArrowRight, CalendarDays, MapPin, ShieldCheck } from "lucide-react";
 import {
@@ -299,18 +300,8 @@ function PublicResources({ path }: { path: string }) {
   if (path === "/contact") {
     return (
       <>
-      <section className="resource-links prose" id="enquiry" tabIndex={-1}>
-        <h2>Email Blind Cricket ACT</h2>
-        <p>
-          The online enquiry form is temporarily unavailable. Email the club at{" "}
-          <a href={clubContact.emailUrl} style={{ overflowWrap: "anywhere" }}>
-            {clubContact.email}
-          </a>.
-        </p>
-        <p>Keep your enquiry general. Please leave out medical records, payment details and private information about children.</p>
-      </section>
       <section className="resource-links prose">
-        <h2>Looking for something specific?</h2>
+        <h2>Useful links</h2>
         <ul className="section-list">
           <li>
             <a href="/play-cricket/get-started/">Preparing to try cricket</a>
@@ -325,8 +316,7 @@ function PublicResources({ path }: { path: string }) {
             <a href="/support/sponsor/">Sponsorship enquiries</a>
           </li>
           <li>
-            <a href="/safety/">Safety and integrity reporting guidance</a> — do
-            not send a private report through Facebook.
+            <a href="/safety/">Report a safety concern</a>
           </li>
         </ul>
       </section>
@@ -389,7 +379,7 @@ export default function InfoPage({ path }: { path: string }) {
   return (
     <>
       <section
-        className={normalizedPath === "/support/sponsor" ? "page-hero prospectus" : "page-hero"}
+        className={normalizedPath === "/contact" ? "page-hero contact-lead" : normalizedPath === "/support/sponsor" ? "page-hero prospectus" : "page-hero"}
       >
         <div className="container page-hero-grid">
           <div className="page-hero-content">
@@ -418,10 +408,12 @@ export default function InfoPage({ path }: { path: string }) {
                 </li>
               </ol>
             </nav>
+            {normalizedPath === "/contact" ? <ClubEmail /> : <>
             <p className="eyebrow">{data.eyebrow}</p>
             <h1>{data.title}</h1>
             <p className="page-description">{data.description}</p>
             <EnquiryActions path={normalizedPath} />
+            </>}
           </div>
           <div className="page-hero-image">
             <img src={data.image} alt={data.alt} width="1200" height="800" />
@@ -444,6 +436,7 @@ export default function InfoPage({ path }: { path: string }) {
 
       <section className="page-content">
         <div className="container">
+
           {normalizedPath === "/news" && (
             <section className="news-stories" aria-labelledby="stories-heading">
               <h2 id="stories-heading">Latest announcements & stories</h2>
@@ -561,7 +554,16 @@ export default function InfoPage({ path }: { path: string }) {
             <StateTeamAnnouncement />
           )}
 
-          <div className="content-split">
+          {normalizedPath === "/contact" ? (
+            <div className="content-split contact-guidance">
+              <PublicResources path={normalizedPath} />
+              <section className="prose">
+                <h2>Need another format?</h2>
+                <p>Tell us what works for you, such as large print or plain text. You don’t need to explain your disability.</p>
+                <a className="text-link" href={facebookUrl}>Club updates on Facebook <ArrowRight size={18} aria-hidden="true" /></a>
+              </section>
+            </div>
+          ) : <div className="content-split">
             <div>
               {normalizedPath === "/play-cricket/faq" ? (
                 <div className="faq-list prose">
@@ -581,7 +583,7 @@ export default function InfoPage({ path }: { path: string }) {
               <PublicResources path={normalizedPath} />
             </div>
             <EnquiryAside path={normalizedPath} />
-          </div>
+          </div>}
 
           {(normalizedPath === "/about" ||
             normalizedPath === "/about/board") && (

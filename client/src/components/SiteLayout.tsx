@@ -195,6 +195,11 @@ export function SiteLayout({
               connection to this Country. We pay our respects to Elders past and
               present.
             </p>
+            <AccessibilityToolbar
+              open={settingsOpen}
+              onOpenChange={setSettingsOpen}
+              openerRef={settingsOpenerRef}
+            />
             <div className="footer-bottom">
               <span>© {new Date().getFullYear()} Blind Cricket ACT</span>
               <div>
@@ -206,12 +211,6 @@ export function SiteLayout({
           </div>
         </footer>
       </div>
-      <AccessibilityToolbar
-        open={settingsOpen}
-        onOpenChange={setSettingsOpen}
-        openerRef={settingsOpenerRef}
-      />
-
       <Dialog.Root open={searchOpen} onOpenChange={setSearchOpen}>
         <Dialog.Portal>
           <Dialog.Overlay className="dialog-overlay" />

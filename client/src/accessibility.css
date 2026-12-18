@@ -1053,3 +1053,36 @@ html:is(
   .contact-error {
   text-decoration: underline;
 }
+
+/* Keep the controls available without covering text, photos or focused links. */
+.site-footer .accessibility-fab {
+  position: static;
+  display: inline-flex;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  padding: .75rem 1rem;
+  box-shadow: none;
+  margin-block: 1rem;
+}
+.site-footer .accessibility-fab span {
+  position: static;
+  width: auto;
+  height: auto;
+  clip: auto;
+  white-space: normal;
+}
+.site-footer a:not(.brand) {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+}
+@media screen and (min-height: 38rem) {
+  html:is(:not([data-text-size]), [data-text-size="100"]):not(:has(.mobile-nav-disclosure[open])) .utility-bar {
+    position: sticky;
+    top: 0;
+    z-index: 24;
+  }
+  html { scroll-padding-block-start: 5rem; }
+}
