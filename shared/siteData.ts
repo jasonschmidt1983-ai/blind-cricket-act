@@ -4,7 +4,12 @@ export type PageData = {
   description: string;
   image: string;
   alt: string;
-  sections: { title: string; body: string; items?: string[] }[];
+  sections: {
+    title: string;
+    body: string;
+    items?: string[];
+    link?: { href: string; label: string };
+  }[];
 };
 
 export const facebookUrl =
@@ -103,7 +108,8 @@ export const training = {
   nextSession:
     "Training is on a break. It starts again after the national championships in January 2027. The date is not set yet.",
   when: "Every second Thursday, 7 to 8 pm",
-  where: "Cricket ACT indoor nets, Woden",
+  where: "Cricket ACT indoor nets, 6 Spoering Street, Phillip, in Woden",
+  mapUrl: "https://maps.app.goo.gl/DXTGX2z9x6jDggiL6",
   cost: "Training is free",
   welcome:
     "Club President Jason Schmidt or one of our players who is blind or has low vision. They will support you on the night.",
@@ -147,7 +153,7 @@ export const pages: Record<string, PageData> = {
         title: "1. Plan your visit",
         body: `${training.when} at the ${training.where}. ${training.nextSession} Email us before you come. We will work out these details with you.`,
         items: [
-          "The date, the address and where to meet.",
+          "The date and where to meet.",
           "What to wear and bring.",
           "How you will get there.",
           "Anyone coming with you, such as a parent, carer or support person.",
@@ -199,10 +205,14 @@ export const pages: Record<string, PageData> = {
           "Who can come: anyone who is blind or has low vision. You do not need any experience.",
           `Who meets you: ${training.welcome}`,
         ],
+        link: {
+          href: training.mapUrl,
+          label: "Open the training venue in Google Maps",
+        },
       },
       {
         title: "Before your first visit",
-        body: "Please email us before you travel. We will give you the date and address, agree on a meeting point, and talk through transport and any support you need.",
+        body: "Please email us before you travel. We will confirm the date, agree on a meeting point, and talk through transport and any support you need.",
       },
       {
         title: "Regional cricket",

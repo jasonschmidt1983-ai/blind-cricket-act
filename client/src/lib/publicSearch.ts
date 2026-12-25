@@ -6,7 +6,7 @@ const keywords: Record<string, string> = {
   "/support/sponsor": "sponsor sponsorship partner partnership",
   "/programs/juniors": "junior juniors kids children youth",
   "/play-cricket/training":
-    "when is training where is training next session time venue woden indoor nets thursday free cost price",
+    "when is training where is training next session time venue address woden phillip indoor nets thursday free cost price",
   "/play-cricket/get-started": "come and try come-and-try beginner first time",
   "/play-cricket/faq": "faq cost price how much frequently asked questions answers",
   "/programs/albury": "albury regional summer",
