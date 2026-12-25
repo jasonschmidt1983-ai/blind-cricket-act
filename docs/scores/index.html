@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NCIC 2027 blind cricket: scores you can hear</title>
+<meta name="description" content="Follow every blind cricket match at the 2027 National Cricket Inclusion Championships in Ballarat. See the scorecard, or tap Listen and hear the scores called. 10 to 15 January.">
+<link rel="canonical" href="https://blindcricket.com.au/scores/">
+<meta name="theme-color" content="#002855">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blind Cricket ACT">
+<meta property="og:title" content="NCIC 2027 blind cricket: scores you can hear">
+<meta property="og:description" content="Follow every blind cricket match at the 2027 National Cricket Inclusion Championships in Ballarat. See the scorecard, or tap Listen and hear the scores called. 10 to 15 January.">
+<meta property="og:url" content="https://blindcricket.com.au/scores/">
+<meta property="og:image" content="https://blindcricket.com.au/scores/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NCIC 2027 blind cricket. Scores you can hear. The logos of the six state teams.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  /* Atkinson Hyperlegible Next: the Braille Institute's low vision typeface, SIL Open Font License (fonts/OFL-atkinson.txt). Headings and scores: Archivo, same licence. */
+  @font-face{font-family:Hyperlegible;src:url(fonts/atkinson-hyperlegible-next.woff2) format("woff2");font-weight:200 800;font-display:swap}
+  @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+  :root{--bg:#F4F5F7;--s:#fff;--t:#16181D;--m:#4A5160;--b:#D5D9E0;--bs:#5B6474;--top:#002855;--topt:#fff;--go:#FFC72C;--got:#16181D;--focus:#1D4ED8;
+    --h:var(--team);--ht:var(--team-text);--num:var(--team-num);--bar:var(--team-bar);--now:var(--t);--track:var(--team-track);--pop:var(--team-pop);--team:#002855;--team-text:#fff;--team-bar:#FFC72C;--team-track:rgba(0,0,0,.5);--team-num:#FFC72C;--team-pop:#002855;--fs:19px;--big:Archivo,system-ui,sans-serif}
+  [data-look=dark]{--bg:#111214;--s:#1B1D20;--t:#F4F4F2;--m:#C3C6CB;--b:#383B41;--bs:#9A9EA6;--top:#111214;--topt:#F4F4F2;--focus:#fff;--h:#111214;--ht:#F4F4F2;--num:#FFC72C;--bar:#FFC72C;--now:#FFC72C;--track:#383B41;--pop:#FFC72C;color-scheme:dark}
+  [data-look=contrast]{--bg:#000;--s:#000;--t:#fff;--m:#fff;--b:#fff;--bs:#fff;--top:#000;--topt:#fff;--go:#FFD400;--got:#000;--focus:#fff;--h:#000;--ht:#fff;--num:#FFD400;--bar:#FFD400;--now:#FFD400;--track:#4A4A4A;--pop:#FFD400;color-scheme:dark}
+  [data-size=large]{--fs:24px}
+  *{box-sizing:border-box}
+  html{font-size:var(--fs);background:var(--bg);scroll-padding-bottom:6rem}
+  body{margin:0;font:400 1rem/1.5 Hyperlegible,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--t)}
+  h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4,b{font-weight:600}h2,h3,h4{line-height:1.2}
+  h2{font-size:1.4rem}
+  .hidden{display:none!important}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:8px;top:8px;background:var(--go);color:var(--got);padding:12px;z-index:10}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  .meta{color:var(--m)}
+
+  .top{background:var(--top);color:var(--topt);border-bottom:1px solid var(--b)}
+  .top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;min-height:56px}
+  .top h1{font-size:1.15rem}
+  .top button{background:transparent;border-color:transparent;color:inherit;padding:0 4px;font-weight:400;text-decoration:underline;text-underline-offset:4px;font-size:1rem}
+  button{font:600 1.1rem/1.2 Hyperlegible,system-ui,sans-serif;min-height:56px;padding:8px 20px;border-radius:8px;border:2px solid var(--bs);background:var(--s);color:var(--t);cursor:pointer}
+  button.go{background:var(--go);color:var(--got);border-color:var(--go)}
+  :focus-visible{outline:4px solid var(--focus);outline-offset:2px}
+  .top :focus-visible{outline-color:#fff}
+
+  .top svg{width:26px;height:26px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none;vertical-align:-6px;margin-right:8px}
+  .top button:hover{text-decoration-thickness:3px}
+  input[type=file]{font:inherit;width:100%;min-height:56px;padding:10px;border:2px solid var(--bs);border-radius:8px;color:var(--t);background:var(--s)}
+  input[type=file]::file-selector-button{font:inherit;min-height:32px;margin-right:12px}
+  .panel h2{margin-bottom:12px;font:800 1.4rem/1.2 var(--big)}.panel a{color:inherit}
+  .panel fieldset .choice,.panel .cols .choice{display:flex;margin:4px 0}.panel .meta{margin-top:8px}.panel .meta+.choice{margin-top:16px}
+  .panel .cols>div+div{margin-top:24px;padding-top:24px;border-top:2px solid var(--b)}
+  .panel label:not(.choice){display:block;margin-top:20px;font-weight:600}
+  .panel h2+label:not(.choice){margin-top:0}
+  #settingsDone{margin-top:24px}
+  .panel{color:var(--t);background:var(--s);border-bottom:1px solid var(--b);padding:20px 0}
+  fieldset{border:0;margin:0 0 16px;padding:0}
+  legend{font-weight:600;padding:0 0 4px}
+  .choice{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-right:24px}
+  input[type=radio],input[type=checkbox]{width:28px;height:28px;margin:0;flex:none;accent-color:var(--bs)}
+  input[type=range]{width:100%;height:44px;accent-color:var(--bs)}
+  select{font:inherit;width:100%;min-height:56px;padding:8px 12px;color:var(--t);background:var(--s);border:2px solid var(--bs);border-radius:8px}
+
+  /* Landing page: the next match, pick a state, then the draw. */
+  #listView{padding-bottom:48px}
+  #next{color:#fff;background:#002855}
+  #next .wrap{max-width:1080px;padding-top:20px;padding-bottom:28px;text-align:center}
+  .count{font:800 1.35rem/1.15 var(--big);font-stretch:88%;color:#FFC72C}
+  .duel{display:grid;grid-template-columns:1fr 1fr;position:relative;margin:16px 0;border-radius:12px;overflow:hidden}
+  .duel div{display:grid;justify-items:center;align-content:start;gap:12px;padding:20px 8px 18px;font:800 1.55rem/1.05 var(--big);font-stretch:80%;overflow-wrap:anywhere}
+  /* Small phones with large text: one team above the other. */
+  #nextBody{container-type:inline-size}
+  @container (max-width:13em){
+    .duel{grid-template-columns:1fr}.duel div{grid-template-columns:auto 1fr;justify-items:start;align-items:center;text-align:left;padding:16px}
+    .duel .logo{width:72px!important;height:72px!important}.duel i{display:none}
+  }
+  .logo{display:block;flex:none;border-radius:8px;background:#fff}
+  .duel .logo{width:104px;height:104px}
+  .duel i{position:absolute;left:50%;top:44px;width:56px;height:56px;transform:translateX(-50%);background:url(img/ball.webp) center/contain no-repeat}
+  .duel b{display:block;font:800 2.4rem/1 var(--big);font-stretch:80%;margin-top:6px}
+  #next button{margin-top:16px;min-width:200px;background:#FFC72C;color:#16181D;border-color:#FFC72C}
+  #next :focus-visible{outline-color:#fff}
+
+  #draw,body:not(.ingame) .top .wrap{max-width:1080px}
+  .follow{margin:28px 0 0;padding:0}
+  .follow legend,#draw h2{font:800 1.45rem/1.2 var(--big);font-stretch:88%}
+  .states{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:8px}
+  .states label{position:relative;display:grid;justify-items:center;align-content:center;gap:6px;padding:10px 2px 8px;border:2px solid var(--b);border-radius:8px;background:var(--s);font-weight:600;cursor:pointer}
+  .states input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+  .states label:hover{border-color:var(--bs)}
+  .states label:has(:checked){border-color:var(--t);box-shadow:inset 0 0 0 2px var(--t);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+  .states label:has(:focus-visible){outline:4px solid var(--focus);outline-offset:2px}
+  .states .logo,.all{width:64px;height:64px}
+  @media (max-width:799px){
+    .states{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .states label:first-child{grid-column:1/-1;grid-auto-flow:column;justify-content:center;align-items:center;gap:12px;padding:6px}
+    .states .all{width:40px;height:40px}
+    body:not(.ingame) .top .wrap{flex-wrap:nowrap;gap:8px;padding-top:6px;padding-bottom:6px}body:not(.ingame) .top h1{font-size:1.05rem;line-height:1.2}.top button{flex:none}
+  }
+  .all{background:url(img/ball.webp) center/contain no-repeat}
+  #listH{margin-top:32px}
+  #hearBtn{margin-top:12px}
+  .day{margin:24px 0 8px;font-size:1.15rem}
+  .games{list-style:none;margin:0;padding:0;border:1px solid var(--b);border-radius:8px;overflow:hidden;background:var(--s)}
+  .games li+li{border-top:1px solid var(--b)}
+  .row{display:block;width:100%;padding:14px 16px;font-weight:400;font-size:1rem;line-height:1.35;text-align:left}
+  button.row{position:relative;border:0;border-radius:0;padding-right:48px}
+  button.row:hover{background:var(--bg)}
+  button.row:focus-visible{outline-offset:-4px}
+  button.row::after{content:"";position:absolute;right:20px;top:50%;width:11px;height:11px;border:solid;border-width:3px 3px 0 0;transform:translateY(-50%) rotate(45deg)}
+  .side1{display:flex;align-items:center;gap:12px;font-weight:600;font-size:1.1rem}
+  .side1~.side1{margin-top:8px}
+  .side1 .logo{width:40px;height:40px;border-radius:4px;border:1px solid var(--b)}
+  .side1 span:not(.sr):not(.logo){flex:1;overflow-wrap:anywhere}
+  .side1 b{font:800 1.6rem/1 var(--big);font-stretch:80%}
+  .lost{font-weight:400}
+  .row p,.info{margin-top:10px}.info{display:block}.info b{font-weight:600;color:var(--t)}
+  #club{display:flex;align-items:center;gap:16px;margin-top:40px;padding-top:20px;border-top:1px solid var(--b)}#club img{border-radius:8px;background:#fff;object-fit:contain}#club a{color:inherit;display:inline-block;padding:4px 0}
+  .live{display:inline-block;padding:0 8px;border-radius:4px;background:#B3122A;color:#fff;font-weight:600}
+  @media (min-width:800px){
+    .duel .logo{width:148px;height:148px}.duel div{font-size:2.6rem;padding:28px 12px 24px}.duel i{width:96px;height:96px;top:54px}
+    .duel b{font-size:3.4rem}.count{font-size:1.8rem}
+    #gameList{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px}
+    #gameList>h2{grid-column:1/-1}
+  }
+  [data-look=contrast] #next{background:#000;border-bottom:2px solid #fff}
+  [data-look=contrast] .duel{border:2px solid #fff}[data-look=contrast] .duel div{background:#000!important;color:#fff!important}
+  [data-look=contrast] .live{background:#FFD400;color:#000}
+  [data-look=dark] #next{background:#111214;border-bottom:1px solid var(--b)}
+
+  /* The game: team colour, the ball, then a sheet with the card. */
+  .ingame .top{background:var(--h);color:var(--ht);border:0}
+  .ingame{background:var(--s)}
+  #hero{background:var(--h);color:var(--ht);text-align:center;overflow:hidden}
+  .team{font:800 1.8rem/1.1 var(--big);font-stretch:108%;overflow-wrap:anywhere}
+  .ball{display:block;width:min(100% + 24px,420px,68vh);min-width:260px;margin:4px auto 0;overflow:visible}
+  @media (max-width:460px){.ball{width:min(calc(100% + 24px),42vh);margin-left:50%;transform:translateX(-50%)}}
+  .ball circle{fill:none}
+  .ball .track,.ball .fill,.ball .gap{stroke-width:26}
+  .ball .track{stroke:var(--track)}.ball .fill{stroke:var(--bar)}.ball .gap{stroke:var(--h)}
+  .ball .fill{transition:stroke-dasharray .6s ease-out}
+  .waves{stroke:var(--ht);stroke-width:5;stroke-linecap:round}
+  .w0{opacity:.75}.w1{opacity:.5}.w2{opacity:.3}
+  .talking .waves circle{animation:sound 1.5s ease-in-out infinite}
+  .talking .w1{animation-delay:.2s!important}.talking .w2{animation-delay:.4s!important}
+  @keyframes sound{0%,100%{opacity:.2}40%{opacity:1}}
+  .ball .skin{fill:#fff}
+  [data-look=contrast] .ball image{display:none}
+  .ball text{font-family:var(--big);font-weight:800;text-anchor:middle;fill:#12141A}
+  .ball .runs{font-size:158px;font-stretch:88%;letter-spacing:-.04em}
+  .ball .long{font-size:122px;font-stretch:80%}
+  .ball .wkts{font-size:42px}
+  @media (prefers-reduced-motion:reduce){.ball .fill{transition:none}.talking .waves circle{animation:none;opacity:1}}
+  .chase{padding:8px 0 16px}
+  .jump{display:inline-flex;align-items:center;min-height:48px;padding:0 8px;color:inherit;font-weight:600;text-underline-offset:4px}
+  .need,.chase p,.team{text-wrap:balance}
+  .need{font:800 1.8rem/1.1 var(--big);font-stretch:88%;margin:0 0 8px}
+  .side{background:var(--s);color:var(--t);text-align:left;margin:0 -20px;padding:24px 20px 0;border-radius:28px 28px 0 0}
+  .side h3,summary h3,summary h2{font:800 1.25rem/1.2 var(--big)}
+  .side p+h3{margin-top:20px}
+  .line{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:2px solid var(--b);padding:6px 0;font-size:1.2rem}
+  .line span{overflow-wrap:anywhere}
+  .line b{font:800 2.1rem/1.2 var(--big);font-stretch:80%;color:var(--pop);white-space:nowrap}
+
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--s);border-top:1px solid var(--b);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+  .dock .wrap{display:flex;gap:12px}
+  .dock button{min-height:64px;flex:1 1 auto;min-width:0;padding:8px}
+  .dock .go{flex-grow:1.6;display:flex;align-items:center;justify-content:center;gap:12px}
+  .dock svg{width:28px;height:28px;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;fill:none;flex:none}
+  #listenView{padding-bottom:7rem}
+  @media (max-height:460px){.dock{position:static}#listenView{padding-bottom:0}}
+
+  .said{padding-top:16px}
+  details{border-top:2px solid var(--b);margin:0}
+  #card{margin-top:24px}#card h2{padding-bottom:12px;font:800 1.4rem/1.2 var(--big)}#card h2{scroll-margin-top:16px}#card h2:focus{outline:none}#card h2:focus-visible{outline:4px solid var(--focus)}
+  .cols>div{min-width:0}
+  summary{min-height:56px;padding:8px 0;display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";width:12px;height:12px;border:solid;border-width:0 3px 3px 0;transform:rotate(45deg);margin:-6px 4px 0 0;flex:none}
+  details[open]>summary::after{transform:rotate(225deg);margin-top:6px}
+  summary h3,summary h2{flex:1}
+  details>:last-child{margin-bottom:16px}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  caption{text-align:left;font-weight:600;padding:12px 0 0}
+  th,td{text-align:right;padding:8px 0 8px 10px;font-weight:400;vertical-align:top}
+  th:first-child{text-align:left;padding-left:0;overflow-wrap:anywhere}
+  thead th{color:var(--m);font-size:.9rem;vertical-align:bottom}
+  tbody tr{border-top:1px solid var(--b)}
+  small{display:block;font-size:.9rem;line-height:1.35;color:var(--m)}
+  .key{font:800 1.6rem/1.1 var(--big);font-stretch:80%}
+  .bat tbody tr{position:relative}.bat tbody th,.bat tbody td{padding-bottom:18px}
+  .bat i{position:absolute;left:0;bottom:4px;height:6px;border-radius:3px;background:var(--pop)}
+  .now th{font-weight:600}.now small:not(.narrow){color:var(--now)}.now .narrow{font-weight:400}
+  .sum{border-top:1px solid var(--b);padding:8px 0}
+  .narrow{display:none}
+  [data-size=large] .narrow{display:block}
+  [data-size=large] .wide{display:none}
+  @media (max-width:359px){.narrow{display:block}.wide{display:none}}
+
+  /* Wide screens: ball on the left, the words on the right. */
+  @media (min-width:800px){
+    .ingame .top .wrap{max-width:1100px}
+    .under,.panel .wrap{max-width:1100px}.panel .cols>div+div{margin:0;padding:0;border:0}
+    .jump{margin-left:-8px}
+    .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px}
+    #hero .wrap{max-width:1100px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;gap:0 5%;padding-top:16px;padding-bottom:32px;text-align:left}
+    #hero .ball{grid-column:1;grid-row:1/5;align-self:center;width:min(100%,72vh)}
+    #hero .team{grid-column:2;grid-row:1;align-self:end;font-size:2.6rem}
+    #hero .chase{grid-column:2;grid-row:2;padding:12px 0 16px}#hero .need{font-size:2.6rem;color:var(--num)}
+    #hero .side{grid-column:2;grid-row:3;background:none;color:inherit;margin:0;padding:0}
+    #hero .side .line{border-color:currentColor}#hero .side b{color:inherit}
+  }
+  /* Big board: fills a TV or tablet. */
+  .board #card,.board .jump,.board .said{display:none}
+  .board #listenView{padding-bottom:0}
+  .board .dock{position:static}
+  .board .top .wrap,.board #hero .wrap{max-width:none;padding-left:4vw;padding-right:4vw}
+  .board #hero{font-size:clamp(1rem,2.3vw,2.6rem)}
+  .board #hero h3{font-size:1em}.board #hero .line{font-size:1.15em}.board #hero .line b{font-size:1.7em}
+  .board #hero .team{font-size:2em}.board #hero .need{font-size:2.5em}
+  @media (min-width:800px){.board #hero .wrap{min-height:calc(100vh - 60px)}.board #hero .ball{width:min(100%,82vh)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to scores</a>
+<header>
+  <div class="top"><div class="wrap">
+    <h1 id="siteName">NCIC 2027 blind cricket</h1>
+    <button id="backBtn" class="hidden">‹ All games</button>
+    <button id="settingsBtn" aria-expanded="false" aria-controls="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/><circle cx="12" cy="12" r="6.6"/></svg>Settings</button>
+  </div></div>
+  <section id="settings" class="panel hidden" aria-label="Settings"><div class="wrap">
+    <div class="cols">
+    <div>
+      <h2>Picture</h2>
+      <fieldset><legend>Colours</legend>
+        <label class="choice"><input type="radio" name="look" value="auto"> Match my device</label>
+        <label class="choice"><input type="radio" name="look" value="light"> Team colours</label>
+        <label class="choice"><input type="radio" name="look" value="dark"> Dark</label>
+        <label class="choice"><input type="radio" name="look" value="contrast"> High contrast</label>
+      </fieldset>
+      <fieldset><legend>Text size</legend>
+        <label class="choice"><input type="radio" name="size" value="standard"> Standard</label>
+        <label class="choice"><input type="radio" name="size" value="large"> Large</label>
+      </fieldset>
+      <label class="choice"><input type="checkbox" id="tentMode"> Big board, for a TV or tablet. Hides the full card.</label>
+    </div>
+    <div>
+      <h2>Sound</h2>
+      <label for="rate">Speaking speed</label>
+      <input type="range" id="rate" min="0.7" max="1.3" step="0.05" value="1" aria-describedby="rateNote">
+      <p class="meta" id="rateNote">Slide left for slower, right for faster.</p>
+      <label for="voiceSel">Voice</label>
+      <select id="voiceSel">
+        <option value="pair" selected>Russo and Bruce</option>
+        <option value="scores">Russo and Bruce, no comments</option>
+        <option value="device">Phone voice only</option>
+      </select>
+      <p class="meta" id="voiceStatus">Russo gives the score. Bruce adds comments and the runs needed. The phone voice says player names and anything they haven't recorded.</p>
+      <label for="musicSel">Music</label>
+      <select id="musicSel" aria-describedby="musicNote">
+        <option value="full" selected>TV sound</option>
+        <option value="stings">Music before each call only</option>
+        <option value="off">No music</option>
+      </select>
+      <p class="meta" id="musicNote">TV sound plays music before and quietly under each call. Choose No music if it makes speech harder to follow, or to hear the score sooner.</p>
+      <div id="ownMusic" class="hidden">
+        <label for="ownFile">My opening music</label>
+        <input type="file" id="ownFile" accept="audio/*,.mp3" aria-describedby="ownNote">
+        <p class="meta" id="ownStatus" role="status">No file chosen. The page uses its own title.</p>
+        <button id="ownRemove" class="hidden">Remove my music</button>
+        <p class="meta" id="ownNote">Plays the first 6 seconds when you tap Listen. The file stays on this device and is never uploaded or shared. Blind Cricket ACT does not own the rights to music you add here. For your own private listening only.</p>
+      </div>
+      <label class="choice"><input type="checkbox" id="justScores" checked> Just the scores (no trivia, jokes or fake ads)</label>
+      <p class="meta">No login and no app. Listen speaks every score change until you tap Stop.</p>
+      <p class="meta">These are computer-made voices from <a href="https://elevenlabs.io">ElevenLabs</a>.</p>
+    </div>
+    </div>
+    <button id="settingsDone">Close settings</button>
+  </div></section>
+</header>
+<main id="main">
+
+  <div id="listView">
+    <section id="next" class="hidden" aria-label="Main game"><div class="wrap" id="nextBody"></div></section>
+    <section class="wrap" id="draw" aria-labelledby="listH">
+      <fieldset class="follow hidden" id="follow"><legend>Follow a state</legend><div class="states" id="states"></div></fieldset>
+      <h2 id="listH">Practice games</h2>
+      <p class="meta" id="listStatus">Practice games with simulated scores. The live page reads PlayHQ.</p>
+      <p class="sr" id="followStatus" role="status"></p>
+      <button id="hearBtn" class="hidden"></button>
+      <div id="gameList"></div>
+      <footer id="club"><img src="img/club-logo.webp" alt="" width="72" height="72"><p>Made by Blind Cricket ACT.<br><a href="https://blindcricket.com.au/">Visit our website</a> or <a href="https://blindcricket.com.au/play-cricket/">find out how to play</a>.</p></footer>
+    </section>
+  </div>
+
+  <section id="listenView" class="hidden" aria-label="Game">
+    <div id="hero"><div class="wrap" id="heroBody"></div></div>
+    <div class="dock"><div class="wrap">
+      <button class="go" id="listenBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg><span id="listenLabel">Listen</span></button>
+      <button id="repeatBtn">Repeat</button>
+    </div></div>
+    <div class="wrap under">
+      <p class="meta said" id="feedStatus" role="status"></p>
+      <p class="said" id="lastSpoken">Tap Listen to hear the scores.</p>
+      <div id="card"></div>
+    </div>
+  </section>
+
+</main>
+<p class="sr" id="bigScore" aria-live="polite"></p>
+
+<script src="mock-feed.js"></script>
+<script src="real-feed.js"></script>
+<script src="scorecard.js"></script>
+<script src="listen-engine.js"></script>
+<script src="filler.js"></script>
+<script src="pair-voice.js"></script>
+<script src="music.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  // ===== Configuration =====
+  // GO LIVE: put the deployed proxy address here (see proxy/README.md). Empty = practice games.
+  var PLAYHQ_PROXY_URL = 'https://playhq-scores.jasonschmidt-1983.workers.dev';
+  var params = new URLSearchParams(location.search);
+  var practice = params.has('demo') || /^[a-z]+-[a-z]+$/.test(params.get('game') || ''); // ?game=act-nsw
+  var REAL = !!PLAYHQ_PROXY_URL && !practice;
+  var Feed = REAL ? window.RealFeed.create(PLAYHQ_PROXY_URL) : window.MockFeed;
+  var POLL_MS = REAL ? 60000 : 4000;           // PlayHQ replies can be up to 5 minutes old anyway
+  var FILLER_IDLE_MS = REAL ? 180000 : 25000;
+  var FILLER_GAP_MS = 9000;                    // pause between filler items
+  var FEED_DOWN_ANNOUNCE_MS = REAL ? 90000 : 12000;
+  var AGE_NOTE = REAL ? 'PlayHQ score. It may be a few minutes old.' : '';
+
+  var Engine = window.ListenEngine;
+  var Card = window.Scorecard;
+  var $ = function (id) { return document.getElementById(id); };
+  // Setting the same text again makes some screen readers repeat it.
+  function setText(id, text) { if ($(id).textContent !== text) $(id).textContent = text; }
+
+  // ===== Speech: the commentary pair's recordings + phone voice fallback =====
+  function pickVoice() {
+    var voices = speechSynthesis.getVoices() || [];
+    return voices.find(function (v) { return v.lang && v.lang.replace('_', '-').toLowerCase() === 'en-au'; }) ||
+           voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en-au') === 0; }) ||
+           voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; }) || null;
+  }
+  if ('onvoiceschanged' in speechSynthesis) speechSynthesis.onvoiceschanged = pickVoice;
+
+  var tts = {
+    speak: function (text, onend) {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-AU';
+      u.rate = parseFloat($('rate').value);
+      var v = pickVoice();
+      if (v) u.voice = v;
+      u.onend = onend;
+      u.onerror = onend;
+      speechSynthesis.speak(u);
+    },
+    cancel: function () { speechSynthesis.cancel(); }
+  };
+
+  var audioCtx = null;
+  function getCtx() {
+    if (!audioCtx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+  // 'r/87' is voice/russo/87.mp3, 'b/need-60' is voice/bruce/need-60.mp3.
+  function fetchClip(key) {
+    return fetch('voice/' + key.replace('r/', 'russo/').replace('b/', 'bruce/') + '.mp3').then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.arrayBuffer();
+    });
+  }
+
+  var Pair = window.PairVoice;
+  var TV = window.ListenMusic;
+  var music = new TV.Music({ ctx: getCtx, mode: function () { return $('musicSel').value; } });
+  var pairPlayer = new Pair.PairPlayer({
+    ctx: getCtx,
+    fetchClip: fetchClip,
+    tts: tts,
+    rate: function () { return parseFloat($('rate').value); },
+    onText: function (text) { $('lastSpoken').textContent = text; },
+    onPart: function (kind) { music.under(kind); }
+  });
+  var devicePlayer = new Pair.TtsPlayer(tts, function (text) { $('lastSpoken').textContent = text; });
+
+  // The queue talks to whichever player the voice selector chooses.
+  var activePlayer = {
+    play: function (item, onend) {
+      var recorded = $('voiceSel').value !== 'device' && item.segments;
+      if (!recorded) music.under('tts');
+      (recorded ? pairPlayer : devicePlayer).play(item, onend);
+    },
+    cancel: function () { pairPlayer.cancel(); devicePlayer.cancel(); }
+  };
+  var queue = new Engine.SpeechQueue(new TV.CuedPlayer(activePlayer, music));
+
+  // Turn a diff event into a speakable item with recorded segments.
+  var titled = {};
+  function itemForEvent(ev) {
+    var item = {
+      text: ev.text, cue: ev.type === 'welcome' ? music.openingCue() : TV.cueFor(ev),
+      segments: Pair.segmentsForEvent(ev, { talk: $('voiceSel').value === 'pair', late: !!AGE_NOTE })
+    };
+    if ($('voiceSel').value !== 'device') pairPlayer.prepare(item.segments); // loads while the sting plays
+    if (!prevSummary) { // the title plays once a game, not on every tap of Listen
+      if (titled[currentId]) item.cue = null;
+      if (item.cue) titled[currentId] = true;
+    }
+    if (AGE_NOTE && ev.type === 'welcome') { // say it once, when listening starts
+      item.text += ' ' + AGE_NOTE;
+    }
+    return item;
+  }
+
+  // ===== Filler =====
+  function recapText() {
+    if (!current) return '';
+    var games = Feed.getGames();
+    var mine = games.filter(function (g) { return g.gameId === current.gameId; })[0];
+    var others = games.filter(function (g) { return g.gameId !== current.gameId && g.status !== 'completed'; })
+      .map(function (g) { return g.homeTeam + ' versus ' + g.awayTeam + ': ' + g.scoreLine; }).join('. ');
+    if (!mine) return '';
+    var text = 'Score recap. ' + mine.homeTeam + ' versus ' + mine.awayTeam + ': ' + mine.scoreLine + '.';
+    if (others) text += ' Around the grounds: ' + others + '.';
+    return text;
+  }
+  var deck = new window.Filler.FillerDeck(recapText);
+  var filler = new window.Filler.FillerController({
+    idleMs: FILLER_IDLE_MS,
+    gapMs: FILLER_GAP_MS,
+    deck: deck,
+    speakFiller: function (text) { return queue.sayFiller(text); },
+    stopFiller: function () { queue.stopFiller(); },
+    isBusy: function () { return queue.isBusy(); },
+    enabled: function () { return !$('justScores').checked; }
+  });
+
+  // ===== State =====
+  var currentId = null;      // selected game, set before its score has loaded
+  var current = null;        // selected game summary state
+  var prevSummary = null;
+  var listening = false;
+  var pollTimer = null;
+  var feedDownSince = null;
+  var wakeLock = null;
+
+  // ===== Landing page =====
+  var esc = Card.esc;
+  var STATES = [['', 'All states', 'All states'], ['ACT', 'ACT', 'ACT'], ['New South Wales', 'NSW', 'New South Wales'], ['Queensland', 'QLD', 'Queensland'],
+    ['South Australia', 'SA', 'South Australia'], ['Victoria', 'VIC', 'Victoria'], ['Western Australia', 'WA', 'Western Australia']];
+  var follow = '';                             // kept on this device
+  try { follow = localStorage.getItem('bc-listen-follow') || ''; } catch (e) {}
+  if (!STATES.some(function (s) { return s[0] === follow; })) follow = '';
+  var shownList = null, shownNext = null;
+
+  function logo(team) {
+    var src = Card.colours(team).logo;
+    return src ? '<img class="logo" src="' + src + '" alt="" width="240" height="240">' : '';
+  }
+  function plays(g, state) { return g.homeTeam.indexOf(state) === 0 || g.awayTeam.indexOf(state) === 0; }
+  // A finals game with no teams yet could still be anyone's.
+  function followed(games) { return games.filter(function (g) { return !follow || !g.ready || plays(g, follow); }); }
+  function hasRuns(g) { return g.homeRuns != null && g.awayRuns != null; }
+
+  function daysAway(date) {
+    var today = new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Melbourne' });
+    return Math.round((Date.parse(date) - Date.parse(today)) / 864e5);
+  }
+
+  // The big one: a live game, then the next game, then the latest result.
+  function pickNext(games) {
+    var ready = games.filter(function (g) { return g.ready; });
+    var of = function (st) { return ready.filter(function (g) { return g.status === st; }); };
+    // A game left "upcoming" after its day has passed isn't next.
+    return of('in_progress')[0] || of('not_started').filter(function (g) { return !g.past; })[0] ||
+      of('completed').sort(function (a, b) { return a.date + a.time < b.date + b.time ? 1 : -1; })[0] || null;
+  }
+  function countLine(g, games) {
+    if (g.status === 'in_progress') return 'Live now';
+    if (g.status === 'completed') return (g.note || g.scoreLine);
+    var n = daysAway(g.date), first = !games.some(function (x) { return x.status !== 'not_started'; });
+    if (!g.date) return 'Next game';
+    return (first ? 'First ball ' : 'Next game ') + (n <= 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days');
+  }
+
+  function renderNext(games) {
+    var g = pickNext(games), html = '';
+    if (g) {
+      var side = function (team, runs) {
+        var c = Card.colours(team);
+        return '<div style="background:' + c.back + ';color:' + c.text + '">' + logo(team) + '<span>' + esc(team) + (hasRuns(g) ? ' <b>' + esc(runs) + '</b>' : '') + '</span></div>';
+      };
+      html = '<h2 class="count">' + esc(countLine(g, games)) + '</h2>' +
+        '<div class="duel">' + side(g.homeTeam, g.homeRuns) + '<span class="sr">' + (hasRuns(g) ? ', ' : ' versus ') + '</span>' + side(g.awayTeam, g.awayRuns) + '<i></i></div>' +
+        '<p>' + esc(g.group) + (g.status === 'not_started' ? ', ' + esc((g.note || g.scoreLine)) : '') + '<br>' + esc(g.ground) + '</p>' +
+        '<button data-game="' + esc(g.gameId) + '">' + (g.status === 'in_progress' ? 'Follow live' : g.status === 'completed' ? 'See scorecard' : 'Open game') +
+        '<span class="sr">, ' + esc(g.homeTeam + ' versus ' + g.awayTeam) + '</span></button>';
+    }
+    $('next').classList.toggle('hidden', !g);
+    if (html === shownNext) return;
+    shownNext = html;
+    swap($('nextBody'), html);
+  }
+
+  // Replaces a block without losing the keyboard's place in it.
+  function swap(box, html) {
+    var at = box.contains(document.activeElement) && document.activeElement.getAttribute('data-game');
+    box.innerHTML = html;
+    var back = at && box.querySelector('[data-game="' + CSS.escape(at) + '"]');
+    if (back) back.focus({ preventScroll: true });
+  }
+
+  function rowHtml(g) {
+    var over = g.status === 'completed', runs = hasRuns(g);
+    if (g.ready === false) {
+      return '<li><div class="row"><b>' + esc(g.round || 'Game') + '</b><br>Teams to be decided<p class="meta">' + esc((g.note || g.scoreLine) + ', ' + g.ground) + '</p></div></li>';
+    }
+    var side = function (team, n, other) {
+      var lost = over && runs && Number(n) < Number(other);
+      return '<span class="side1' + (lost ? ' lost' : '') + '">' + logo(team) + '<span>' + esc(team) + '</span>' + (runs ? '<b>' + esc(n) + '</b>' : '') + '</span>';
+    };
+    var tag = g.status === 'in_progress' ? '<span class="live">' + (REAL ? 'Live' : esc(g.scoreLine)) + '</span><span class="sr">, </span> ' : over ? '<b>' + esc((g.note || g.scoreLine)) + '</b>, ' : esc((g.note || g.scoreLine)) + ', ';
+    return '<li><button class="row" data-game="' + esc(g.gameId) + '">' + side(g.homeTeam, g.homeRuns, g.awayRuns) +
+      '<span class="sr">' + (runs ? ', ' : ' versus ') + '</span>' + side(g.awayTeam, g.awayRuns, g.homeRuns) +
+      '<span class="sr">. </span><span class="info meta">' + tag + esc(g.ground) + '</span></button></li>';
+  }
+
+  function listHtml(games) {
+    var days = [], html = '', ahead = games.some(function (g) { return !g.past; });
+    games.forEach(function (g) {
+      var k = g.group || g.ground, d = days[days.length - 1];
+      if (!d || d.name !== k) days.push(d = { name: k, past: !!g.past, games: [] });
+      d.games.push(g);
+    });
+    var results = false;
+    days.forEach(function (d) {
+      if (d.past && !results) { results = true; if (ahead) html += '<h2 id="results">Results</h2>'; }
+      html += '<section><h3 class="day">' + esc(d.name) + '</h3><ul class="games" role="list">' + d.games.map(rowHtml).join('') + '</ul></section>';
+    });
+    return html;
+  }
+
+  function live(g) { return REAL && g.status === 'in_progress'; }
+  function renderList() {
+    var all = Feed.getGames(), games = REAL ? followed(all) : all;
+    games = games.filter(live).concat(games.filter(function (g) { return !live(g); }));
+    if (REAL) {
+      setText('listH', games.length && games.every(function (g) { return g.past; }) ? 'Results' : 'The draw');
+      setText('listStatus', Feed.listState() === null ? 'Loading games from PlayHQ…'
+        : Feed.listState() ? 'Times are Ballarat time. Scores come from PlayHQ and may be a few minutes old.'
+        : 'Could not reach PlayHQ. Trying again in a minute.');
+      $('follow').classList.toggle('hidden', !all.length);
+      renderNext(games);
+      renderHear(games);
+    }
+    var html = listHtml(games);
+    if (html === shownList) return; // rebuilding would throw a screen reader off its place
+    shownList = html;
+    swap($('gameList'), html);
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('[data-game]');
+    if (btn) openGame(btn.getAttribute('data-game'));
+  });
+
+  $('states').innerHTML = STATES.map(function (s) {
+    return '<label><input type="radio" name="follow" value="' + s[0] + '"' + (s[0] === follow ? ' checked' : '') + ' aria-label="' + s[2] + (s[1] !== s[2] && s[0] ? ', ' + s[1] : '') + '">' +
+      (s[0] ? logo(s[0]) : '<span class="all"></span>') + '<span>' + s[1] + '</span></label>';
+  }).join('');
+  $('states').addEventListener('change', function (e) {
+    follow = e.target.value;
+    try { localStorage.setItem('bc-listen-follow', follow); } catch (err) {}
+    stopHearing();
+    renderList();
+    var n = Feed.getGames().filter(function (g) { return g.ready && (!follow || plays(g, follow)); }).length;
+    setText('followStatus', 'Showing ' + n + ' game' + (n === 1 ? '' : 's') + (follow ? ' for ' + follow + ', and any finals still to be decided' : '') + '.');
+  });
+
+  // Reads out one day's games in the phone voice.
+  var hearing = false, hearText = '', hearLabel = '';
+  function dayText(games) {
+    return games[0].group + '. ' + games.map(function (g) {
+      if (!g.ready) return (g.round || 'Game') + ', teams to be decided, ' + (g.note || g.scoreLine) + ', at ' + g.ground;
+      var who = hasRuns(g) ? g.homeTeam + ' ' + g.homeRuns + ', ' + g.awayTeam + ' ' + g.awayRuns : g.homeTeam + ' versus ' + g.awayTeam;
+      return who + ', ' + (g.note || g.scoreLine) + ', at ' + g.ground;
+    }).join('. ') + '.';
+  }
+  function renderHear(games) {
+    var ahead = games.filter(function (g) { return !g.past && g.date; });
+    var day = ahead.filter(function (g) { return g.date === ahead[0].date; });
+    hearText = day.length ? dayText(day) : '';
+    var n = day.length ? daysAway(day[0].date) : 0;
+    hearLabel = n <= 0 ? 'Hear today’s games' : n === 1 ? 'Hear tomorrow’s games' : 'Hear ' + (day.length ? day[0].group : '');
+    $('hearBtn').classList.toggle('hidden', !day.length || !window.speechSynthesis);
+    setText('hearBtn', hearing ? 'Stop' : hearLabel);
+  }
+  function stopHearing() {
+    if (!hearing) return;
+    hearing = false;
+    tts.cancel();
+    setText('hearBtn', hearLabel);
+  }
+  $('hearBtn').addEventListener('click', function () {
+    if (hearing) { stopHearing(); return; }
+    hearing = true;
+    setText('hearBtn', 'Stop');
+    tts.speak(hearText, function () { hearing = false; setText('hearBtn', hearLabel); });
+  });
+
+  function openGame(gameId) {
+    stopHearing();
+    stopListening();
+    music.load('music/');
+    currentId = gameId;
+    current = null;
+    prevSummary = null;
+    feedDownSince = null;
+    $('listView').classList.add('hidden');
+    $('listenView').classList.remove('hidden');
+    document.body.classList.add('ingame');
+    $('siteName').classList.add('hidden');
+    $('backBtn').classList.remove('hidden');
+    $('heroBody').innerHTML = '<h2 class="team">Loading the game</h2>';
+    $('card').innerHTML = '';
+    $('bigScore').textContent = '';
+    $('lastSpoken').textContent = 'Tap Listen to hear the scores.';
+    setText('feedStatus', '');
+    var res = Feed.getSummary(gameId);
+    if (res.ok) showGame(res.summary);
+    if (REAL) { if (!res.ok) setText('feedStatus', 'Loading the score…'); poll(); }
+    window.scrollTo(0, 0);
+    $('listenBtn').focus({ preventScroll: true });
+    try { history.replaceState(null, '', '?game=' + gameId); } catch (e) {}
+  }
+
+  function showGame(s) {
+    current = s;
+    var row = Feed.getGames().filter(function (g) { return g.gameId === s.gameId; })[0];
+    var c = Card.colours(Card.lead(s)), root = document.documentElement.style;
+    root.setProperty('--team', c.back);
+    root.setProperty('--team-text', c.text);
+    root.setProperty('--team-bar', c.bar);
+    root.setProperty('--team-track', c.track);
+    root.setProperty('--team-num', c.num);
+    root.setProperty('--team-pop', c.pop);
+    Card.patch($('heroBody'), Card.hero(s, row));
+    Card.patch($('card'), Card.card(s));
+    updateScoreDisplay(s);
+  }
+
+  // Screen readers hear changes here, but not while Listen is already speaking them.
+  function updateScoreDisplay(s) {
+    if (!listening) setText('bigScore', Card.sentence(s));
+  }
+
+  // ===== Polling =====
+  function poll() {
+    var id = currentId;
+    var wait = Feed.tick(id);
+    if (wait && wait.then) wait.then(function () { afterPoll(id); });
+    else afterPoll(id);
+  }
+
+  function afterPoll(id) {
+    renderListScoresOnly();
+    if (!id || id !== currentId) return; // moved to another game while loading
+    var res = Feed.getSummary(id);
+    if (!res.ok) {
+      if (!feedDownSince) feedDownSince = Date.now();
+      setText('feedStatus', 'Waiting for score update.' + (current ? ' Last score is still on screen.' : ''));
+      return;
+    }
+    if (feedDownSince) {
+      var downFor = Date.now() - feedDownSince;
+      feedDownSince = null;
+      setText('feedStatus', AGE_NOTE || 'Live. Score feed connected.');
+      if (downFor >= FEED_DOWN_ANNOUNCE_MS && listening && prevSummary && res.summary.status === 'in_progress') {
+        var recEv = Engine.diffEvent(null, res.summary);
+        recEv.text = 'Score feed reconnected. ' + Engine.scoreLine(res.summary) + '.';
+        var recItem = itemForEvent(recEv);
+        recItem.cue = null; // a dropped connection isn't a new game
+        queue.sayScore(recItem);
+        filler.notifyActivity();
+        prevSummary = res.summary;
+        showGame(res.summary);
+        return;
+      }
+    }
+    var next = res.summary;
+    showGame(next);
+    if (REAL) setText('feedStatus', AGE_NOTE);
+    if (listening) {
+      var ev = Engine.diffEvent(prevSummary, next);
+      prevSummary = next; // before anything that could throw, or old wickets repeat
+      if (ev) {
+        queue.sayScore(itemForEvent(ev));
+        if (next.status === 'innings_break' || next.status === 'completed') filler.notifyBreak();
+        else filler.notifyScoreChange();
+      }
+    }
+    prevSummary = next;
+  }
+
+  function renderListScoresOnly() {
+    if (!$('listView').classList.contains('hidden')) renderList();
+  }
+
+  function startPolling() {
+    if (pollTimer) return;
+    pollTimer = setInterval(poll, POLL_MS);
+  }
+
+  // ===== Listen controls =====
+  // iPhones only allow speech that starts from a tap, and the title delays ours.
+  function unlockSpeech() {
+    if (!window.SpeechSynthesisUtterance) return;
+    var u = new SpeechSynthesisUtterance(' ');
+    u.volume = 0;
+    speechSynthesis.speak(u);
+  }
+
+  function startListening() {
+    if (!currentId) return;
+    listening = true;
+    prevSummary = null;
+    setText('bigScore', '');
+    setText('listenLabel', 'Stop');
+    document.body.classList.add('talking');
+    getCtx(); // unlock audio on the Listen tap
+    unlockSpeech();
+    var res = Feed.getSummary(currentId);
+    if (!res.ok) queue.sayScore({ text: 'Loading the score.' }); // also unlocks speech on iPhone; the score follows
+    if (res.ok) {
+      queue.sayScore(itemForEvent(Engine.diffEvent(null, res.summary)));
+      prevSummary = res.summary;
+      updateScoreDisplay(res.summary);
+    }
+    filler.start();
+    if (res.ok || !REAL) setText('feedStatus', AGE_NOTE || 'Live. Score changes will be read aloud.');
+    if ($('tentMode').checked) requestWakeLock();
+  }
+
+  function stopListening() {
+    listening = false;
+    setText('listenLabel', 'Listen');
+    document.body.classList.remove('talking');
+    filler.stop();
+    queue.stopAll();
+    releaseWakeLock();
+    if (current) setText('feedStatus', 'Stopped. Tap Listen to start again.');
+  }
+
+  function requestWakeLock() {
+    if ('wakeLock' in navigator) {
+      navigator.wakeLock.request('screen').then(function (lock) { wakeLock = lock; }).catch(function () {});
+    }
+  }
+  function releaseWakeLock() {
+    if (wakeLock) { wakeLock.release(); wakeLock = null; }
+  }
+
+  $('listenBtn').addEventListener('click', function () { if (listening) stopListening(); else startListening(); });
+  $('repeatBtn').addEventListener('click', function () {
+    var last = queue.lastScoreItem; // straight to the score, no music
+    if (last) queue.sayScore({ text: last.text, segments: last.segments });
+  });
+  $('backBtn').addEventListener('click', function () {
+    var leaving = currentId;
+    stopListening();
+    current = null;
+    currentId = null;
+    $('listenView').classList.add('hidden');
+    $('listView').classList.remove('hidden');
+    document.body.classList.remove('ingame');
+    $('siteName').classList.remove('hidden');
+    $('backBtn').classList.add('hidden');
+    $('bigScore').textContent = '';
+    renderList();
+    var from = document.querySelector('[data-game="' + CSS.escape(leaving || '') + '"]');
+    if (from) from.focus();
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  });
+  $('tentMode').addEventListener('change', function (e) {
+    document.body.classList.toggle('board', e.target.checked);
+    if (e.target.checked) requestWakeLock();
+    if (!e.target.checked) releaseWakeLock();
+  });
+  try { $('musicSel').value = localStorage.getItem('bc-listen-music') || 'full'; } catch (e) {}
+  if (!$('musicSel').value) $('musicSel').value = 'full';
+  try { $('voiceSel').value = localStorage.getItem('bc-listen-voice') || 'pair'; } catch (e) {}
+  if (!$('voiceSel').value) $('voiceSel').value = 'pair';
+  $('voiceSel').addEventListener('change', function (e) {
+    try { localStorage.setItem('bc-listen-voice', e.target.value); } catch (err) {}
+  });
+  $('musicSel').addEventListener('change', function (e) {
+    try { localStorage.setItem('bc-listen-music', e.target.value); } catch (err) {}
+    if (e.target.value === 'off') music.stop(0.3); else music.load('music/');
+  });
+  // ===== My opening music: hidden, on this device only =====
+  // ?mymusic=1 shows it on this device, ?mymusic=0 hides it and deletes the file.
+  // The file goes into this browser's own storage. Nothing here sends it anywhere.
+  function ownStore(mode, run) {
+    return new Promise(function (ok, no) {
+      var open = indexedDB.open('bc-own-music', 1);
+      open.onupgradeneeded = function () { open.result.createObjectStore('files'); };
+      open.onerror = function () { no(open.error); };
+      open.onsuccess = function () {
+        var tx = open.result.transaction('files', mode), req = run(tx.objectStore('files'));
+        tx.oncomplete = function () { open.result.close(); ok(req.result); };
+        tx.onerror = tx.onabort = function () { open.result.close(); no(tx.error); };
+      };
+    });
+  }
+  function useOwn(data, name) {
+    return new Promise(function (ok, no) {
+      var job = getCtx().decodeAudioData(data.slice(0), function (buf) {
+        music.setOwn(buf);
+        setText('ownStatus', 'Using ' + name + ' on this device.');
+        $('ownRemove').classList.remove('hidden');
+        ok();
+      }, no);
+      if (job && job.catch) job.catch(no);
+    });
+  }
+  function removeOwn() {
+    music.setOwn(null);
+    $('ownFile').value = '';
+    $('ownRemove').classList.add('hidden');
+    return ownStore('readwrite', function (s) { return s.delete('opening'); }).then(function () {
+      setText('ownStatus', 'Removed. The page uses its own title.');
+    }, function () { setText('ownStatus', 'Could not remove the file. Try again.'); });
+  }
+  function setupOwnMusic() {
+    var flag = params.get('mymusic'), on = false;
+    try {
+      if (flag === '1') localStorage.setItem('bc-own-music', '1');
+      if (flag === '0') { localStorage.removeItem('bc-own-music'); removeOwn(); }
+      on = localStorage.getItem('bc-own-music') === '1';
+    } catch (e) {}
+    if (!on) return;
+    $('ownMusic').classList.remove('hidden');
+    ownStore('readonly', function (s) { return s.get('opening'); }).then(function (f) { if (f) return useOwn(f.data, f.name); }).catch(function () {
+      setText('ownStatus', 'Could not load your music. Choose the file again.');
+    });
+  }
+  $('ownFile').addEventListener('change', function (e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    file.arrayBuffer().then(function (data) {
+      return useOwn(data, file.name).then(function () {
+        return ownStore('readwrite', function (s) { return s.put({ name: file.name, data: data }, 'opening'); }).catch(function () {
+          setText('ownStatus', 'Using ' + file.name + ' for now. This browser would not save it for next time.');
+        });
+      });
+    }).catch(function () { setText('ownStatus', 'That file would not play. Try an MP3.'); });
+  });
+  $('ownRemove').addEventListener('click', function () { removeOwn(); $('ownFile').focus(); });
+
+  $('justScores').addEventListener('change', function (e) {
+    if (e.target.checked) filler.stopFiller();
+  });
+
+  // Pause polling while the page is hidden (except tent mode), then
+  // catch up with one announcement on return.
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && !$('tentMode').checked) {
+      clearInterval(pollTimer); pollTimer = null;
+    } else if (!pollTimer) {
+      poll();
+      startPolling();
+    }
+  });
+
+  // ===== Display settings, kept on this device =====
+  var wantsDark = matchMedia('(prefers-color-scheme: dark)');
+  var wantsContrast = matchMedia('(prefers-contrast: more)');
+  var display = { look: 'auto', size: 'standard' };
+  try { display = Object.assign(display, JSON.parse(localStorage.getItem('bc-listen-display') || '{}')); } catch (e) {}
+  function applyDisplay() {
+    var look = display.look !== 'auto' ? display.look : wantsContrast.matches ? 'contrast' : wantsDark.matches ? 'dark' : 'light';
+    document.documentElement.dataset.look = look;
+    document.documentElement.dataset.size = display.size;
+  }
+  ['look', 'size'].forEach(function (name) {
+    Array.prototype.forEach.call(document.getElementsByName(name), function (input) {
+      input.checked = input.value === display[name];
+      input.addEventListener('change', function () {
+        display[name] = input.value;
+        try { localStorage.setItem('bc-listen-display', JSON.stringify(display)); } catch (e) {}
+        applyDisplay();
+      });
+    });
+  });
+  [wantsDark, wantsContrast].forEach(function (q) { if (q.addEventListener) q.addEventListener('change', applyDisplay); });
+  function showSettings(open) {
+    $('settings').classList.toggle('hidden', !open);
+    $('settingsBtn').setAttribute('aria-expanded', String(open));
+    if (!open) $('settingsBtn').focus();
+  }
+  $('settingsBtn').addEventListener('click', function () { showSettings($('settings').classList.contains('hidden')); });
+  $('settingsDone').addEventListener('click', function () { showSettings(false); });
+  $('settings').addEventListener('keydown', function (e) { if (e.key === 'Escape') showSettings(false); });
+  applyDisplay();
+
+  // ===== Boot =====
+  setupOwnMusic();
+  if (REAL) {
+    $('listH').textContent = 'The draw';
+  }
+  renderList();
+  startPolling();
+  var deepLink = params.get('game');
+  if (deepLink) openGame(deepLink);
+  else if (REAL) poll();
+})();
+</script>
+</body>
+</html>

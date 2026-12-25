@@ -7,6 +7,9 @@ Run `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm build:pages`. The fina
 
 The canonical repository is https://github.com/jasonschmidt1983-ai/blind-cricket-act. The owner approved changing it to public for free GitHub Pages. GitHub Pages publishes from the main branch's `/docs` folder. Committing and pushing rebuilt docs updates the public website; verify the new deployment separately from saving a checkpoint. GitHub source history is not a private data backup. This site has no user data store.
 
+## NCIC scores page
+`/scores/` is a copy of the listen page in https://github.com/jasonschmidt1983-ai/blind-cricket-scorecard (`listen/`). Edit it there, then run `sh scripts/sync-scores.sh` and `pnpm build:pages` here. It is the one page that calls an outside service: a Cloudflare Worker that reads the PlayHQ draw and scores. The Worker must list `https://blindcricket.com.au` as an allowed website. The page has no login and sends nothing about the visitor beyond the ordinary web request. Display, sound and state choices stay in the visitor's browser.
+
 ## Domain setup
 The owner purchased blindcricket.com.au through GoDaddy. No GoDaddy hosting is needed. First verify the domain in the GitHub account and configure `blindcricket.com.au` in repository Pages settings. Only after binding the domain should website DNS records be changed to avoid domain takeover risk. Preserve existing email MX and SPF/DKIM/DMARC records; no nameserver change or domain transfer is required.
 

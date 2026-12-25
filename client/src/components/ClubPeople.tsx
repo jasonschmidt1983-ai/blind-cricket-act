@@ -116,8 +116,8 @@ export function StateTeamAnnouncement() {
       </div>
       <p className="team-source-note">
         Cricket ACT’s profile directory provides player background; it is not a
-        season-specific substitute for the selected squad above. Individual
-        match fixtures will be shared once confirmed.
+        season-specific substitute for the selected squad above. Match times
+        and grounds are on our <a href="/scores/">NCIC scores page</a>.
       </p>
     </section>
   );

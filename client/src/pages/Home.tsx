@@ -214,6 +214,24 @@ export default function Home() {
               />
             </div>
             <div className="activity-list">
+              <a href="/scores/" className="activity-item">
+                <span className="activity-icon">
+                  <Radio size={27} aria-hidden="true" />
+                </span>
+                <div>
+                  <span className="badge">
+                    Scores · NCIC {stateTeam.year}
+                  </span>
+                  <h3>Follow every game, by eye or by ear.</h3>
+                  <p>
+                    <MapPin size={14} aria-hidden="true" /> {stateTeam.location}
+                  </p>
+                  <span className="activity-status">
+                    See the draw, times and grounds
+                  </span>
+                </div>
+                <ArrowRight size={21} aria-hidden="true" />
+              </a>
               <a href="/play-cricket/training/" className="activity-item">
                 <span className="activity-icon">
                   <CalendarDays size={27} aria-hidden="true" />
