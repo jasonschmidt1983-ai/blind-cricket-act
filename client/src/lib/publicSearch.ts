@@ -5,7 +5,10 @@ const keywords: Record<string, string> = {
   "/support/donate": "donate donation donations giving",
   "/support/sponsor": "sponsor sponsorship partner partnership",
   "/programs/juniors": "junior juniors kids children youth",
-  "/play-cricket/faq": "faq frequently asked questions answers",
+  "/play-cricket/training":
+    "when is training where is training next session time venue woden indoor nets thursday free cost price",
+  "/play-cricket/get-started": "come and try come-and-try beginner first time",
+  "/play-cricket/faq": "faq cost price how much frequently asked questions answers",
   "/programs/albury": "albury regional summer",
   "/about/board": boardMembers
     .map(member => `${member.name} ${member.role}`)
