@@ -60,6 +60,11 @@ function SectionList({ sections }: { sections: PageData["sections"] }) {
               ))}
             </ul>
           )}
+          {section.link && (
+            <a className="text-link" href={section.link.href}>
+              {section.link.label} <ArrowRight size={18} aria-hidden="true" />
+            </a>
+          )}
         </section>
       ))}
     </div>

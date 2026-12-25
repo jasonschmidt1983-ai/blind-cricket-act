@@ -12,6 +12,10 @@ describe("public information search", () => {
     ["NCIC 2027", "/state-team"],
     ["Brent Dopson", "/state-team"],
     ["Secretary", "/about/board"],
+    ["when is training", "/play-cricket/training"],
+    ["Woden", "/play-cricket/training"],
+    ["price", "/play-cricket/training"],
+    ["come and try", "/play-cricket/get-started"],
   ])("finds the %s public page", (query, path) => {
     expect(searchPublicPages(query).map(([href]) => href)).toContain(path);
   });

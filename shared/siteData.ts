@@ -4,7 +4,12 @@ export type PageData = {
   description: string;
   image: string;
   alt: string;
-  sections: { title: string; body: string; items?: string[] }[];
+  sections: {
+    title: string;
+    body: string;
+    items?: string[];
+    link?: { href: string; label: string };
+  }[];
 };
 
 export const facebookUrl =
@@ -98,6 +103,18 @@ const images = {
   },
 };
 
+// Update nextSession when a restart date is set. Several pages use these lines.
+export const training = {
+  nextSession:
+    "Training is on a break. It starts again after the national championships in January 2027. The date is not set yet.",
+  when: "Every second Thursday, 7 to 8 pm",
+  where: "Cricket ACT indoor nets, 6 Spoering Street, Phillip, in Woden",
+  mapUrl: "https://maps.app.goo.gl/DXTGX2z9x6jDggiL6",
+  cost: "Training is free",
+  welcome:
+    "Club President Jason Schmidt or one of our players who is blind or has low vision. They will support you on the night.",
+};
+
 type ImageKey = keyof typeof images;
 function page(
   title: string,
@@ -122,30 +139,24 @@ export const pages: Record<string, PageData> = {
       },
       {
         title: "Find your starting point",
-        body: "Whether you are returning to sport or holding a bat for the first time, you can ask about a come-and-try opportunity in Canberra and the surrounding region.",
-        items: [
-          "Explore what to expect at your first session.",
-          "Ask about current training opportunities and locations.",
-          "Discuss access arrangements before attending.",
-          "Learn about membership and the next steps to play.",
-        ],
+        body: `Never held a bat? Come along to training. ${training.when} at the ${training.where}. ${training.cost}. ${training.nextSession}`,
       },
     ]
   ),
   "/play-cricket/get-started": page(
     "Your first session.",
     "Get started",
-    "You do not need to know the rules or have played cricket before. Start by asking about the next opportunity to give it a go.",
+    "You do not need to know the rules or have played before. Beginners are very welcome at training, and it is free.",
     "batting",
     [
       {
         title: "1. Plan your visit",
-        body: "Email us to confirm the next session, venue and who to meet. Dates and locations are not yet published here, so please check before travelling.",
+        body: `${training.when} at the ${training.where}. ${training.nextSession} Email us before you come. We will work out these details with you.`,
         items: [
-          "Ask whether the session is suitable for a first-time player.",
-          "Confirm what clothing, footwear and equipment to bring.",
-          "Ask about getting to the ground and meeting someone on arrival.",
-          "Check arrangements if a parent, carer or support person will attend.",
+          "The date and where to meet.",
+          "What to wear and bring.",
+          "How you will get there.",
+          "Anyone coming with you, such as a parent, carer or support person.",
         ],
       },
       {
@@ -154,7 +165,7 @@ export const pages: Record<string, PageData> = {
       },
       {
         title: "3. Decide what comes next",
-        body: "If you enjoyed the session, ask when you can practise again and what membership costs. You can also ask about volunteering or helping a family member take part.",
+        body: "If you enjoyed it, come back to the next training session. You can also ask about volunteering or helping a family member take part.",
       },
     ]
   ),
@@ -166,7 +177,7 @@ export const pages: Record<string, PageData> = {
     [
       {
         title: "Ask about a first visit",
-        body: "Email the club. Tell us which area suits you and ask when a beginner can come along. You don’t need a Facebook account or any cricket experience.",
+        body: "Beginners are very welcome at our free training in Woden, Canberra. Email the club and tell us which area suits you. You don’t need a Facebook account or any cricket experience.",
       },
       {
         title: "What happens next",
@@ -181,22 +192,27 @@ export const pages: Record<string, PageData> = {
   "/play-cricket/training": page(
     "Find your next session.",
     "Training & locations",
-    "Explore training in Canberra and the surrounding region, and ask about the Albury program. Confirm the details before you travel.",
+    "Free blind cricket training in Woden, Canberra. Beginners are very welcome.",
     "action",
     [
       {
-        title: "Training details are being confirmed",
-        body: "Current session dates, times and venues are not yet published on this website. Contact the club for the latest arrangements, including whether a come-and-try session is available.",
+        title: "Canberra training",
+        body: training.nextSession,
+        items: [
+          `When: ${training.when}.`,
+          `Where: ${training.where}.`,
+          `Cost: ${training.cost}.`,
+          "Who can come: anyone who is blind or has low vision. You do not need any experience.",
+          `Who meets you: ${training.welcome}`,
+        ],
+        link: {
+          href: training.mapUrl,
+          label: "Open the training venue in Google Maps",
+        },
       },
       {
-        title: "Plan a comfortable arrival",
-        body: "A little preparation can make the first visit easier. Ask about the ground entrance, transport options, accessible facilities and where to meet the group.",
-        items: [
-          "Confirm the address and a meeting point.",
-          "Check what to bring and whether equipment is available.",
-          "Ask about access support and companion arrangements.",
-          "Check how weather-related changes will be communicated.",
-        ],
+        title: "Before your first visit",
+        body: "Please email us before you travel. We will confirm the date, agree on a meeting point, and talk through transport and any support you need.",
       },
       {
         title: "Regional cricket",
@@ -216,7 +232,7 @@ export const pages: Record<string, PageData> = {
       },
       {
         title: "Ask before committing",
-        body: "There is no published fee schedule here. The club can confirm the relevant costs and whether any support options are available.",
+        body: "Training is free. Other fees are not published here. The club can confirm the relevant costs and whether any support options are available.",
         items: [
           "What are the current membership and playing fees?",
           "Are there separate equipment, uniform or competition costs?",
@@ -265,7 +281,7 @@ export const pages: Record<string, PageData> = {
     [
       {
         title: "Do I need cricket experience?",
-        body: "No experience is needed to enquire about getting started. Ask about a suitable introductory opportunity and learn the game at your own pace.",
+        body: "No. Beginners are very welcome at training. You can learn at your own pace.",
       },
       {
         title: "Who is blind cricket for?",
@@ -277,7 +293,7 @@ export const pages: Record<string, PageData> = {
       },
       {
         title: "Where and when is training?",
-        body: "Current dates, times and venues are being confirmed. Ask the club to confirm the details before travelling. You can also ask about the Albury program.",
+        body: `${training.when} at the ${training.where}. ${training.nextSession} Please email us before you travel.`,
       },
       {
         title: "What should I bring?",
@@ -289,7 +305,7 @@ export const pages: Record<string, PageData> = {
       },
       {
         title: "How much does it cost?",
-        body: "Fees are not yet published here. Ask about membership, any session or competition costs and whether support options are available.",
+        body: "Training is free. Ask us about membership and competition costs.",
       },
       {
         title: "Can I register or pay on this website?",
@@ -804,7 +820,7 @@ export const pages: Record<string, PageData> = {
     [
       {
         title: "Confirm the essentials",
-        body: "Before leaving home, check the session date, start time, venue and meeting point with the club. Current session details are not published here, and arrangements can change. Ask how updates will be shared.",
+        body: "Before leaving home, check the session date, start time, venue and meeting point with the club. The Training & locations page has the usual day, time and place, but arrangements can change. Ask how updates will be shared.",
       },
       {
         title: "Ask what you need",
