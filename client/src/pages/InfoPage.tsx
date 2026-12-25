@@ -519,28 +519,27 @@ export default function InfoPage({ path }: { path: string }) {
                   <h3>
                     {view === "upcoming"
                       ? "NCIC 2027 · Ballarat"
-                      : "Results will be shared here"}
+                      : "Every NCIC result, on our scores page"}
                   </h3>
                   <p>
                     {view === "upcoming"
-                      ? `The National Cricket Inclusion Championships take place ${stateTeam.dates} in ${stateTeam.location}. Our squad has been announced. Individual match times and grounds are still to be confirmed.`
-                      : "Confirmed match results will be added when available. For current team updates, check the official Blind Cricket ACT Facebook page."}
+                      ? `The National Cricket Inclusion Championships take place ${stateTeam.dates} in ${stateTeam.location}. The draw is out. Pick ACT on our scores page to see our games, times and grounds, then tap Listen on the day to hear the scores called.`
+                      : "When a game finishes, both teams’ scores stay on the scores page, with a full scorecard for each match."}
                   </p>
                   <a
-                    className="text-link"
-                    href={view === "upcoming" ? "/state-team/" : "/contact/"}
+                    className="button button-primary"
+                    href="/scores/"
                   >
-                    {view === "upcoming"
-                      ? "Meet the selected State Team"
-                      : "Ask for the latest cricket information"}{" "}
+                    {view === "upcoming" ? "See the draw" : "See the results"}{" "}
                     <ArrowRight size={18} aria-hidden="true" />
                   </a>
                 </div>
               ))}
               <noscript>
                 <p>
-                  Results will be shared here when confirmed information is
-                  available. For current updates, use the official Blind Cricket
+                  The draw and results are on our{" "}
+                  <a href="/scores/">NCIC scores page</a>, which needs
+                  JavaScript. For other updates, use the official Blind Cricket
                   ACT Facebook page linked on the Contact page.
                 </p>
               </noscript>

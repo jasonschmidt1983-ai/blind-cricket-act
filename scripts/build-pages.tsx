@@ -71,7 +71,7 @@ fs.writeFileSync(
 );
 fs.writeFileSync(
   path.join(output, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.filter(route => route !== "/members").map(route => `<url><loc>${origin}${route === "/" ? "/" : route + "/"}</loc></url>`).join("")}</urlset>\n`
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...routes, "/scores"].filter(route => route !== "/members").map(route => `<url><loc>${origin}${route === "/" ? "/" : route + "/"}</loc></url>`).join("")}</urlset>\n`
 );
 const manifest = {
   routes: routes.map(route => ({

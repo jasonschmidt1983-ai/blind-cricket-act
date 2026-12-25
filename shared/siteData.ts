@@ -476,12 +476,12 @@ export const pages: Record<string, PageData> = {
   "/fixtures": page(
     "Follow the cricket.",
     "Fixtures & results",
-    "Follow our State Team’s preparation for NCIC 2027 in Ballarat, 10–15 January. Individual match fixtures and results will be added when confirmed.",
+    "The draw for NCIC 2027 is out. See every game, time and ground for Ballarat, 10–15 January, and follow the scores by eye or by ear.",
     "action",
     [
       {
         title: "Before you head to the ground",
-        body: "The 2027 National Cricket Inclusion Championships take place in Ballarat from 10–15 January. Our selected squad is announced on the State Team page. Match-by-match times, grounds and results are not yet published here; check the club and official event information before making travel plans.",
+        body: "The 2027 National Cricket Inclusion Championships take place in Ballarat from 10–15 January. Our selected squad is announced on the State Team page. Match times and grounds are on our scores page. Times and grounds can change, so check them again before you travel.",
       },
     ]
   ),
