@@ -716,7 +716,7 @@ export const pages: Record<string, PageData> = {
     [
       {
         title: "Practical features",
-        body: "The site includes a skip-to-content link, structured headings, descriptive image text and visible keyboard focus. You can use keyboard controls for navigation, expand the FAQ answers and change the news and fixture views. There is no autoplay audio or video.",
+        body: "The site includes a skip-to-content link, structured headings, descriptive image text and visible keyboard focus. You can use keyboard controls for navigation, expand the FAQ answers and change the news and fixture views. There is no autoplay audio or video. On the scores page, sound starts only when you choose it.",
       },
       {
         title: "Use the view that works for you",
@@ -724,7 +724,7 @@ export const pages: Record<string, PageData> = {
       },
       {
         title: "Your settings stay in your browser",
-        body: "Only your display preferences are saved locally when browser storage is available. They are not sent to the club and do not contain personal information. If storage is unavailable, the tools still work for the current page. These optional tools do not replace a screen reader or guarantee accessibility conformance. The site also respects your device’s reduced-motion setting.",
+        body: "Your display preferences are saved locally when browser storage is available. The scores page also saves the state you follow, your picture and sound settings, and any opening music file you add. None of this is sent to the club. If storage is unavailable, the tools still work for the current page. These optional tools do not replace a screen reader or guarantee accessibility conformance. The site also respects your device’s reduced-motion setting.",
       },
       {
         title: "Our accessibility target",
