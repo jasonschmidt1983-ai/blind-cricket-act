@@ -222,11 +222,11 @@ export default function Home() {
                   <span className="badge">Training</span>
                   <h3>Your next session starts here</h3>
                   <p>
-                    <MapPin size={14} aria-hidden="true" /> Canberra &
-                    surrounding region
+                    <MapPin size={14} aria-hidden="true" /> Cricket ACT indoor
+                    nets, Woden
                   </p>
                   <span className="activity-status">
-                    Ask us about current dates and locations
+                    Free. Starts again after nationals in January
                   </span>
                 </div>
                 <ArrowRight size={21} aria-hidden="true" />
