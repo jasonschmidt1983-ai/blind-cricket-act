@@ -1,5 +1,4 @@
 import React from "react";
-import Members from "./pages/Members";
 import Home from "./pages/Home";
 import InfoPage from "./pages/InfoPage";
 import { SiteLayout } from "./components/SiteLayout";
@@ -12,8 +11,6 @@ export default function App({ path = "/" }: { path?: string }) {
     <SiteLayout path={current}>
       {current === "/" ? (
         <Home />
-      ) : current === "/members" ? (
-        <Members />
       ) : known ? (
         <InfoPage path={current} />
       ) : (

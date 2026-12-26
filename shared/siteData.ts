@@ -608,13 +608,6 @@ export const pages: Record<string, PageData> = {
       },
     ]
   ),
-  "/members": page(
-    "Members area",
-    "Members",
-    "Access information for the private Blind Cricket ACT document library.",
-    "team",
-    []
-  ),
   "/about": page(
     "More than a game. A community.",
     "About Blind Cricket ACT",

@@ -22,7 +22,7 @@ gates for both of his AIs (Claude Code and Donut).
 - If no brain clone is available, follow the guardrails embedded below,
   and ask Jason for the brain path before relying on any decision that
   lives in the brain. Do not guess it.
-- Current state (members area status, open questions, pending fixes)
+- Current state (open questions, pending fixes)
   lives in the brain, not in this file. Verify anything older than 30
   days before acting on it.
 
@@ -72,14 +72,13 @@ upright gold instead of italic gold, spacing snapped to one scale, and
 surface or underline hover instead of lift and zoom. Treat these as
 proposals for Jason to approve, not as decisions already made.
 
-## Members area and money
+## Member sign-in and money
 
-- Decision (2026-12-05): a Supabase members area (login, private
-  document library, admin-only uploads) as a pull request for Jason's
-  review. Stripe is not approved. Do not add payments without a fresh
-  decision from Jason.
-- Open questions live in the brain (fresh club Supabase project or
-  reuse, who gets access first). Check the brain before building.
+- Decision (2026-12-27): no member sign-in on this website. When it
+  happens, it will be through Boundary. The Supabase members area was
+  removed. Do not add sign-in here without a fresh decision from Jason.
+- Stripe is not approved. Do not add payments without a fresh decision
+  from Jason.
 - Club ABN 32 529 771 078. The club is not a deductible gift
   recipient. Never promise tax deductibility to sponsors.
 - Sponsorship prices in the prospectus were assistant-suggested, not

@@ -41,10 +41,7 @@ for route in routes:
     assert 'mobile-nav-disclosure' in html and 'id="mobile-navigation"' in html and '<summary' in html, (name, 'missing no-JavaScript mobile navigation')
     assert 'class="site-page"' in html and 'class="accessibility-fab"' in html, (name, 'missing accessibility integration')
     assert 'aria-label="Open accessibility tools"' in html and 'aria-haspopup="dialog"' in html, (name, 'missing labelled toolbar opener')
-    if name == '/members':
-        assert not parser.canonical and '<meta name="robots" content="noindex"' in html
-    else:
-        assert parser.canonical == ['https://blindcricket.com.au' + (name + '/' if name != '/' else '/')], (name, 'canonical')
+    assert parser.canonical == ['https://blindcricket.com.au' + (name + '/' if name != '/' else '/')], (name, 'canonical')
     assert '/api/trpc' not in html and '/api/platform' not in html, (name, 'backend reference')
     for img in parser.images:
         assert img.get('alt'), (name, 'missing image alt', img)
