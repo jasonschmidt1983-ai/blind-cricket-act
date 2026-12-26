@@ -56,6 +56,7 @@ export default function MemberLibrary({ config }: { config: LibraryConfig }) {
   }, []);
 
   async function run(action: () => Promise<void>, failure: string) {
+    if (busy) return;
     setMessage("");
     setBusy(true);
     try {
@@ -185,8 +186,12 @@ export default function MemberLibrary({ config }: { config: LibraryConfig }) {
     }
   }
 
-  const refresh = (start: number) =>
-    run(() => list(start), "Couldn’t load documents. Sign out and try again.");
+  const refresh = (start: number, newPage = false) =>
+    run(async () => {
+      await list(start);
+      // The paging button may have gone, so start the new page at its heading.
+      if (newPage) heading.current?.focus();
+    }, "Couldn’t load documents. Sign out and try again.");
   return (
     <div className="club-library">
       <h2 tabIndex={-1} ref={heading}>
@@ -290,8 +295,9 @@ export default function MemberLibrary({ config }: { config: LibraryConfig }) {
             <button
               type="button"
               className="text-link"
-              disabled={busy}
+              aria-disabled={busy}
               onClick={() => {
+                if (busy) return;
                 setStep("email");
                 setCode("");
                 setFieldError(null);
@@ -324,7 +330,7 @@ export default function MemberLibrary({ config }: { config: LibraryConfig }) {
             <button
               type="button"
               className="text-link"
-              disabled={busy}
+              aria-disabled={busy}
               onClick={() => refresh(0)}
             >
               Refresh documents
@@ -337,7 +343,7 @@ export default function MemberLibrary({ config }: { config: LibraryConfig }) {
                 <li key={name}>
                   <button
                     type="button"
-                    disabled={busy}
+                    aria-disabled={busy}
                     className="text-link"
                     onClick={() =>
                       void run(
@@ -355,8 +361,8 @@ export default function MemberLibrary({ config }: { config: LibraryConfig }) {
           {offset > 0 && (
             <button
               className="text-link"
-              disabled={busy}
-              onClick={() => refresh(offset - pageSize)}
+              aria-disabled={busy}
+              onClick={() => refresh(offset - pageSize, true)}
             >
               Previous documents
             </button>
@@ -364,8 +370,8 @@ export default function MemberLibrary({ config }: { config: LibraryConfig }) {
           {files.length > pageSize && (
             <button
               className="text-link"
-              disabled={busy}
-              onClick={() => refresh(offset + pageSize)}
+              aria-disabled={busy}
+              onClick={() => refresh(offset + pageSize, true)}
             >
               Next documents
             </button>
@@ -397,11 +403,10 @@ export default function MemberLibrary({ config }: { config: LibraryConfig }) {
                   type="file"
                   required
                   accept="application/pdf,.pdf"
-                  disabled={busy}
                   aria-describedby="pdf-help"
                 />
               </div>
-              <button className="button" disabled={busy} type="submit">
+              <button className="button" aria-disabled={busy} type="submit">
                 Upload PDF
               </button>
             </form>
