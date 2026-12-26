@@ -2,7 +2,7 @@
 
 This version follows the owner's explicit choice of GitHub Pages-only hosting. It contains public information and local browser interactions, not an online membership or registration system. Enquiries are by email only: the /contact page opens a draft to BlindCricketACT@gmail.com in the visitor's own email app, and has no form. An earlier contact form sent messages through the Web3Forms service. It has been removed; do not re-enable it. There are no medical uploads or payment entry.
 
-A members document library (sign-in, private documents, admin uploads) is in the code but switched off while `client/public/club-library.json` is `null`. While it is off, the /members page shows a contact link and sends nothing to Supabase. Keep it off: the owner decided on 27 December 2026 that member sign-in, when it happens, will be through Boundary and not this website.
+There is no member sign-in. The owner decided on 27 December 2026 that member sign-in, when it happens, will be through Boundary. The unused members page and Supabase code were removed the same day.
 
 The original brief's transactional/security requirements for membership, registration and payment systems are not included in this agreed scope.
 

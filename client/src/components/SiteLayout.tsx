@@ -177,7 +177,6 @@ export function SiteLayout({
             <div className="footer-links-row">
               <div className="footer-links">
                 <a href="/contact/">Contact</a>
-                <a href="/members/">Members area</a>
                 <a href="/governance/">Governance & Policies</a>
                 <a href={facebookUrl}>
                   Facebook{" "}
