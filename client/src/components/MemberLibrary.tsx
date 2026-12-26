@@ -21,14 +21,30 @@ export default function MemberLibrary({ config }: { config: LibraryConfig }) {
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const [fieldError, setFieldError] = useState<{ text: string } | null>(null);
+  const errorCount = useRef(0);
   const [files, setFiles] = useState<string[]>([]);
   const [offset, setOffset] = useState(0);
 
   const heading = useRef<HTMLHeadingElement>(null);
+  const field = useRef<HTMLInputElement>(null);
 
+  // A new key each time makes screen readers announce a repeated error again.
+  function failField(text: string) {
+    errorCount.current += 1;
+    setFieldError({ text });
+  }
+
+  const lastStep = useRef(step);
   useEffect(() => {
-    if (step !== "email") heading.current?.focus();
+    if (lastStep.current !== step) heading.current?.focus();
+    lastStep.current = step;
   }, [step]);
+
+  // Runs after the error is on the page, and after the heading effect above, so the field wins.
+  useEffect(() => {
+    if (fieldError) field.current?.focus();
+  }, [fieldError]);
 
   useEffect(() => {
     // Prevent a restored browser history entry from showing the last reader’s library.
@@ -40,6 +56,7 @@ export default function MemberLibrary({ config }: { config: LibraryConfig }) {
   }, []);
 
   async function run(action: () => Promise<void>, failure: string) {
+    if (busy) return;
     setMessage("");
     setBusy(true);
     try {
@@ -64,6 +81,32 @@ export default function MemberLibrary({ config }: { config: LibraryConfig }) {
     setMessage(
       data.length ? "Document list updated." : "No documents available."
     );
+  }
+
+  async function signIn() {
+    if (busy) return;
+    if (!field.current?.checkValidity()) {
+      failField(
+        step === "email"
+          ? "Enter your club email address, like name@example.com."
+          : "Enter the code from your email."
+      );
+      return;
+    }
+    setFieldError(null);
+    setMessage("");
+    setBusy(true);
+    try {
+      await login();
+    } catch {
+      failField(
+        step === "email"
+          ? "Couldn’t send a code. Check your club email address or contact the club."
+          : "Couldn’t sign in. Check the code or request a new one."
+      );
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function login() {
@@ -91,7 +134,7 @@ export default function MemberLibrary({ config }: { config: LibraryConfig }) {
     if (membership.error || !membership.data) {
       await client.auth.signOut({ scope: "local" });
       setStep("email");
-      setMessage(
+      failField(
         "Library access could not be confirmed. Contact the club for help."
       );
       return;
@@ -143,8 +186,12 @@ export default function MemberLibrary({ config }: { config: LibraryConfig }) {
     }
   }
 
-  const refresh = (start: number) =>
-    run(() => list(start), "Couldn’t load documents. Sign out and try again.");
+  const refresh = (start: number, newPage = false) =>
+    run(async () => {
+      await list(start);
+      // The paging button may have gone, so start the new page at its heading.
+      if (newPage) heading.current?.focus();
+    }, "Couldn’t load documents. Sign out and try again.");
   return (
     <div className="club-library">
       <h2 tabIndex={-1} ref={heading}>
@@ -160,14 +207,10 @@ export default function MemberLibrary({ config }: { config: LibraryConfig }) {
       {step !== "library" ? (
         <form
           className="contact-form"
+          noValidate
           onSubmit={event => {
             event.preventDefault();
-            void run(
-              login,
-              step === "email"
-                ? "Couldn’t send a code. Check your club email address or contact the club."
-                : "Couldn’t sign in. Check the code or request a new one."
-            );
+            void signIn();
           }}
         >
           {step === "email" ? (
@@ -180,42 +223,84 @@ export default function MemberLibrary({ config }: { config: LibraryConfig }) {
               <label htmlFor="member-email">
                 Email registered with the club
               </label>
+              {fieldError && (
+                <p
+                  id="sign-in-error"
+                  className="contact-error"
+                  role="alert"
+                  key={errorCount.current}
+                >
+                  Error: {fieldError.text}
+                </p>
+              )}
               <input
                 id="member-email"
+                name="email"
+                ref={field}
                 type="email"
                 autoComplete="email"
                 required
                 value={email}
-                disabled={busy}
-                onChange={e => setEmail(e.target.value)}
+                readOnly={busy}
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                aria-invalid={!!fieldError}
+                aria-describedby={fieldError ? "sign-in-error" : undefined}
+                onChange={e => {
+                  setEmail(e.target.value);
+                  setFieldError(null);
+                }}
               />
             </div>
           ) : (
             <div className="contact-field">
               <label htmlFor="member-code">One-time code sent to {email}</label>
+              {fieldError && (
+                <p
+                  id="sign-in-error"
+                  className="contact-error"
+                  role="alert"
+                  key={errorCount.current}
+                >
+                  Error: {fieldError.text}
+                </p>
+              )}
               <input
                 id="member-code"
+                name="code"
+                ref={field}
                 type="text"
                 inputMode="numeric"
                 autoComplete="one-time-code"
                 required
                 value={code}
-                disabled={busy}
-                onChange={e => setCode(e.target.value)}
+                readOnly={busy}
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                aria-invalid={!!fieldError}
+                aria-describedby={fieldError ? "sign-in-error" : undefined}
+                onChange={e => {
+                  setCode(e.target.value);
+                  setFieldError(null);
+                }}
               />
             </div>
           )}
-          <button className="button" type="submit" disabled={busy}>
+          <button className="button" type="submit" aria-disabled={busy}>
             {step === "email" ? "Email me a code" : "Sign in"}
           </button>
           {step === "code" && (
             <button
               type="button"
               className="text-link"
-              disabled={busy}
+              aria-disabled={busy}
               onClick={() => {
+                if (busy) return;
                 setStep("email");
                 setCode("");
+                setFieldError(null);
                 setMessage("");
               }}
             >
@@ -245,7 +330,7 @@ export default function MemberLibrary({ config }: { config: LibraryConfig }) {
             <button
               type="button"
               className="text-link"
-              disabled={busy}
+              aria-disabled={busy}
               onClick={() => refresh(0)}
             >
               Refresh documents
@@ -258,7 +343,7 @@ export default function MemberLibrary({ config }: { config: LibraryConfig }) {
                 <li key={name}>
                   <button
                     type="button"
-                    disabled={busy}
+                    aria-disabled={busy}
                     className="text-link"
                     onClick={() =>
                       void run(
@@ -276,8 +361,8 @@ export default function MemberLibrary({ config }: { config: LibraryConfig }) {
           {offset > 0 && (
             <button
               className="text-link"
-              disabled={busy}
-              onClick={() => refresh(offset - pageSize)}
+              aria-disabled={busy}
+              onClick={() => refresh(offset - pageSize, true)}
             >
               Previous documents
             </button>
@@ -285,8 +370,8 @@ export default function MemberLibrary({ config }: { config: LibraryConfig }) {
           {files.length > pageSize && (
             <button
               className="text-link"
-              disabled={busy}
-              onClick={() => refresh(offset + pageSize)}
+              aria-disabled={busy}
+              onClick={() => refresh(offset + pageSize, true)}
             >
               Next documents
             </button>
@@ -318,11 +403,10 @@ export default function MemberLibrary({ config }: { config: LibraryConfig }) {
                   type="file"
                   required
                   accept="application/pdf,.pdf"
-                  disabled={busy}
                   aria-describedby="pdf-help"
                 />
               </div>
-              <button className="button" disabled={busy} type="submit">
+              <button className="button" aria-disabled={busy} type="submit">
                 Upload PDF
               </button>
             </form>
